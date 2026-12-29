@@ -7,7 +7,7 @@ Site da Zauza (Chapecó, SC) com pedido pelo WhatsApp e painel para o próprio Z
 - `config.js`: endereço e chave pública do Supabase
 - `supabase/schema.sql`: tabelas, regras de acesso e produtos iniciais
 
-É tudo estático: publique a pasta como está (GitHub Pages: Settings > Pages > branch `main`, pasta `/`).
+É tudo estático e fica hospedado na Vercel: cada envio para a branch `main` publica sozinho. Não precisa de build.
 
 ## Liberar alguém no painel
 
