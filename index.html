@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zauza Cozinha Vegana</title>
+<meta property="og:title" content="Zauza Cozinha Vegana">
+<meta property="og:description" content="Cogumelos frescos, burgers, risotos e conservas 100% vegetais, feitos à mão em Chapecó, SC.">
+<link rel="icon" href="img/logo-claro.png">
+<meta name="description" content="Cogumelos frescos, burgers, risotos e conservas 100% vegetais, feitos à mão em Chapecó, SC. Peça pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Rye&display=swap">
+<style>
+:root{--mata:#0f1408;--limao:#92cf55;--fogo:#f2571c;--osso:#fbf3da;--tinta:#141a0d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;color-scheme:light;background:var(--mata);color:var(--tinta);font:17px/1.55 Cabin,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2{font-family:Rye,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(27px,3.9vw,44px)}h3{margin:0;font-size:19px;line-height:1.25}p{margin:0;max-width:62ch}
+img{display:block;max-width:100%;height:auto}a{color:inherit}
+.band{padding:clamp(52px,7vw,96px) max(16px,calc((100vw - 1240px)/2),4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:6px;background:var(--fogo);color:#140800;font:700 17px/1.2 Cabin,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ff7038}.btn.vaz{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.vaz:hover{background:#ffffff1c}
+:focus-visible{outline:3px solid var(--fogo);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:26px;padding:4px max(16px,calc((100vw - 1240px)/2),4vw);background:var(--mata);color:#fff}
+header img{height:68px;width:auto}header nav{display:flex;gap:4px 22px;margin-left:auto}
+header nav a{text-decoration:none;font-weight:600;padding:10px 0}header nav a:hover{color:var(--limao)}
+header .btn{min-height:44px;padding:8px 18px;font-size:16px}
+.hero{background:var(--mata);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:0 28px;padding:0 0 0 max(16px,calc((100vw - 1240px)/2),4vw);overflow:hidden}
+.hero h1{font-size:clamp(31px,4.2vw,54px)}
+.hero p{font-size:19px;margin:20px 0 28px;color:#e6ead9;max-width:44ch}
+.hero .bts{display:flex;flex-wrap:wrap;gap:12px}
+.hero>img{width:100%;max-width:760px;justify-self:end;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 92%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 92%,#0000)}
+.hero .tx{padding:36px 0}
+@media(max-width:820px){header nav{display:none}header .btn{margin-left:auto}}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);padding:0}.hero>img{order:-1;max-width:430px;justify-self:center}.hero .tx{padding:22px 16px 44px}.hero .btn{flex:1 1 200px}}
+</style>
+<header>
+<a href="#inicio" aria-label="Zauza Veg, início"><img src="img/logo-claro.png" alt="Zauza Veg, ateliê natural" width="81" height="68"></a>
+<nav aria-label="Principal"><a href="#cogumelos">Cogumelos</a><a href="#produtos">Produtos</a><a href="#burgers">Burgers</a><a href="#chef">O chef</a><a href="#contato">Contato</a></nav>
+<a class="btn" href="https://wa.me/5549998121226">Pedir no WhatsApp</a>
+</header>
+<main id="inicio">
+<section class="hero">
+<div class="tx"><h1>Cozinha vegana feita à mão, do cogumelo ao burger</h1>
+<p>Cogumelos frescos, burgers, risotos, pestos e conservas. Tudo artesanal e 100% vegetal, em Chapecó.</p>
+<div class="bts"><a class="btn" href="#produtos">Montar meu pedido</a><a class="btn vaz" href="#cogumelos">Ver os cogumelos</a></div></div>
+<img src="img/arte.jpg" width="761" height="815" alt="Ilustração da Zauza: caveira com chapéu de chef segurando legumes, entre um boi e um galo vestidos de roqueiros">
+</section>
+
+<style>
+#cogumelos{background:var(--limao)}
+.duas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:34px}
+.mos{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:repeat(2,clamp(190px,23vw,290px));gap:12px}
+.mos figure{margin:0;position:relative;overflow:hidden;border-radius:6px;background:var(--mata)}
+.mos img{width:100%;height:100%;object-fit:cover}
+.mos figcaption{position:absolute;left:0;bottom:0;background:var(--mata);color:#fff;padding:8px 14px;font-weight:700;line-height:1.25;border-radius:0 6px 0 0}
+.mos i{display:block;font-weight:400;font-size:14px;color:#d8e6c4}
+.mos .g{grid-row:span 2}.mos .l{grid-column:span 2}
+@media(max-width:700px){.duas{grid-template-columns:minmax(0,1fr)}.mos{grid-template-columns:1fr 1fr;grid-template-rows:320px 210px 210px}.mos .g{grid-row:auto;grid-column:span 2}}
+</style>
+<section class="band" id="cogumelos">
+<div class="duas"><h2>Colhidos frescos, com genética diferente da do mercado</h2>
+<p>A Zauza cultiva os próprios cogumelos. As variedades mudam conforme a colheita, então pergunte o que está saindo esta semana.</p></div>
+<div class="mos">
+<figure class="g"><img src="img/azul.jpg" alt="Cacho de shimeji azul brotando do bloco de cultivo"><figcaption>Shimeji azul<i>Pleurotus columbinus</i></figcaption></figure>
+<figure class="l"><img src="img/juba.jpg" alt="Cogumelos juba de leão brancos segurados na mão" style="object-position:50% 45%"><figcaption>Juba de leão<i>Hericium erinaceus</i></figcaption></figure>
+<figure><img src="img/amarelo.jpg" alt="Cacho de cogumelos amarelos ao sol"><figcaption>Cogumelo amarelo<i>Pleurotus citrinopileatus</i></figcaption></figure>
+<figure><img src="img/churrasco.jpg" alt="Juba de leão grelhada e fatiada sobre tábua de madeira" style="object-position:50% 20%"><figcaption>Juba de leão na brasa</figcaption></figure>
+</div>
+</section>
+
+<style>
+#produtos{background:#fff}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 24px}
+.filtros button{min-height:44px;padding:8px 18px;border:2px solid var(--tinta);border-radius:6px;background:none;color:inherit;font:600 16px Cabin,sans-serif;cursor:pointer}
+.filtros [aria-pressed=true]{background:var(--tinta);color:#fff}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:30px 20px}
+.p{display:flex;flex-direction:column;gap:6px}
+.p .f{aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--mata);margin-bottom:8px}
+.p .f img{width:100%;height:100%;object-fit:cover}
+.p .f b{display:grid;place-items:center;height:100%;padding:16px;text-align:center;background:var(--limao);font:400 34px/1.1 Rye,Georgia,serif}
+.p p{font-size:16px;color:#3f4636;line-height:1.45}
+.p .c{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px;min-height:54px}
+.p .c strong{font-size:21px}.p .c .q{font-size:16px;font-weight:600;color:#3f4636}
+.add{min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:var(--fogo);color:#140800;font:700 16px Cabin,sans-serif;cursor:pointer}.add:hover{background:#ff7038}
+.st{display:flex;align-items:center;border:2px solid var(--tinta);border-radius:6px}
+.st button{width:44px;height:42px;border:0;background:none;color:inherit;font:700 22px/1 Cabin,sans-serif;cursor:pointer}.st span{min-width:22px;text-align:center;font-weight:700}
+.av{grid-column:1/-1}.nota{margin-top:34px;font-size:15px;color:#3f4636}
+@media(max-width:560px){#lista{grid-template-columns:1fr 1fr;gap:26px 12px}.p .c{flex-direction:column;align-items:stretch}.p h3{font-size:17px}.p p{font-size:15px}.st{justify-content:space-between}.p .f b{font-size:24px}}
+</style>
+<section class="band" id="produtos">
+<div class="duas" style="margin:0"><h2>Leve a Zauza para a sua cozinha</h2><p>Escolha os itens e mande o pedido pronto pelo WhatsApp. Entrega e pagamento você combina por lá.</p></div>
+<div class="filtros" id="filtros" role="group" aria-label="Filtrar produtos"></div>
+<div id="lista" aria-live="polite"><p>Carregando produtos…</p></div>
+<p class="nota">Preços e disponibilidade são confirmados no WhatsApp.</p>
+</section>
+
+<style>
+#risoto{background:var(--osso);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}
+#risoto>img{width:100%;height:100%;min-height:380px;max-height:640px;object-fit:cover}
+#risoto .tx{padding:clamp(40px,6vw,84px) max(16px,calc((100vw - 1240px)/2),4vw) clamp(40px,6vw,84px) clamp(20px,5vw,72px);align-self:center}
+#risoto ol{list-style:none;margin:26px 0 0;padding:0}
+#risoto li{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:baseline;padding:14px 0;border-top:2px solid var(--tinta)}
+#risoto li b{font:400 25px/1.1 Rye,Georgia,serif}
+#risoto small{display:block;margin-top:20px;font-size:14px}
+@media(max-width:700px){#risoto{grid-template-columns:minmax(0,1fr)}#risoto>img{min-height:0;height:320px}#risoto .tx{padding-left:16px}#risoto li{grid-template-columns:96px 1fr}}
+</style>
+<section id="risoto">
+<img src="img/risoto.jpg" alt="Risoto de cogumelos servido em prato de cerâmica rústica">
+<div class="tx"><h2>Risoto de cogumelos só com água e panela</h2>
+<ol><li><b>1 kit</b><span>Cogumelos, legumes, grãos e temperos já desidratados. Não precisa de geladeira.</span></li>
+<li><b>20 min</b><span>Junte água e cozinhe até o grão ficar al dente. A versão de 8 grãos leva 30.</span></li>
+<li><b>2 pratos</b><span>Rende o jantar de duas pessoas, em casa ou na trilha.</span></li></ol>
+<small>Foto: @douglas_sivierofotografia</small></div>
+</section>
+
+<style>
+#burgers{background:var(--mata);color:#fff}
+#burgers .duas p{color:#e6ead9}
+.bg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px 14px}
+.bg article{display:flex;flex-direction:column}.bg img{width:100%;border-radius:6px;object-fit:cover;aspect-ratio:1}
+.bg h3{margin:12px 0 4px;color:var(--limao)}.bg p{font-size:16px;line-height:1.45;color:#e6ead9}
+.bg .g{grid-row:span 2}.bg .g img{flex:1;aspect-ratio:auto;min-height:0;height:0}.bg .g h3{font-size:24px}
+@media(max-width:760px){.bg{grid-template-columns:1fr 1fr}.bg .g{grid-column:span 2;grid-row:auto}.bg .g img{height:auto;flex:none;aspect-ratio:1}}
+</style>
+<section class="band" id="burgers">
+<div class="duas"><h2>Burger de verdade, sem bicho nenhum</h2><p>Congelados para fazer em casa ou montados na hora em feiras e eventos. Pergunte quais sabores tem hoje.</p></div>
+<div class="bg">
+<article class="g"><img src="img/abacaxi.jpg" alt="Burger com cebola caramelizada, molho de abacaxi e repolho roxo"><h3>Agridoce de abacaxi</h3><p>Burger de 150 g de proteína de soja defumada, crocante de repolho roxo, molho de abacaxi e cebola caramelizada no pão integral com gergelim.</p></article>
+<article><img src="img/arabe.jpg" alt="Burger árabe com onion rings e molho branco" loading="lazy"><h3>Árabe</h3><p>Lentilha com temperos árabes, onion rings, tofupiry e berinjela grelhada.</p></article>
+<article><img src="img/guaca.jpg" alt="Burger com guacamole" loading="lazy"><h3>Clássico com guacamole</h3><p>O burger da casa coberto com guacamole.</p></article>
+<article><img src="img/chimi.jpg" alt="Burger ao chimichurri embrulhado em papel xadrez" loading="lazy"><h3>Chimichurri</h3><p>Burger alto com chimichurri, tomate, cebola roxa e alface.</p></article>
+<article><img src="img/caixas.jpg" alt="Caixas pretas da Zauza com desenhos de cogumelos em laranja" loading="lazy"><h3>Na caixa da casa</h3><p>Preta, laranja e cheia de cogumelos.</p></article>
+</div>
+</section>
+
+<style>
+#chef{background:var(--fogo);color:#160900;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+#chef>img{width:100%;height:100%;max-height:680px;object-fit:cover}
+#chef .tx{align-self:center;padding:clamp(40px,6vw,84px) clamp(20px,5vw,72px) clamp(40px,6vw,84px) max(16px,calc((100vw - 1240px)/2),4vw)}
+#chef p{margin-top:18px;font-size:18px;font-weight:500}
+#chef .btn{margin-top:28px;background:var(--mata);color:#fff}#chef .btn:hover{background:#2a3518}
+@media(max-width:700px){#chef{grid-template-columns:minmax(0,1fr)}#chef>img{order:-1}#chef .tx{padding-right:16px}}
+</style>
+<section id="chef">
+<div class="tx"><h2>Quem cultiva e cozinha é Cristiano Zauza</h2>
+<p>Gastrólogo vegano e fungicultor no oeste catarinense, ele cuida do caminho inteiro: cultiva o cogumelo, desidrata, tempera, embala e leva à chapa.</p>
+<p>Você encontra a Zauza em feiras de Chapecó, como a Cansei, Vou Viver de Arte. Em 2024, ele falou aos alunos de Gastronomia da Unochapecó na aula inaugural do curso.</p>
+<p>A trilha da cozinha é rock pesado, e o cardápio é vegano pelos animais.</p>
+<a class="btn" href="https://wa.me/5549998121226?text=Oi%2C%20Zauza!%20Quero%20conversar%20sobre%20um%20evento.">Chamar para um evento</a></div>
+<img src="img/chef.jpg" alt="Cristiano Zauza segurando um burger em sua banca, ao lado do banner com a caveira chef" loading="lazy">
+</section>
+
+<style>
+#contato{background:var(--limao);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 60px;align-items:center}
+#contato p{margin:16px 0 26px;font-size:19px}
+#contato dl{margin:0}#contato dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 0;border-top:2px solid var(--tinta)}
+#contato dt{font-weight:700}#contato dd{margin:0}
+#contato .btn{background:var(--mata);color:#fff}#contato .btn:hover{background:#2a3518}
+footer{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:26px max(16px,calc((100vw - 1240px)/2),4vw) 110px;background:var(--mata);color:#e6ead9;font-size:15px}
+footer img{height:72px;width:auto}
+@media(max-width:700px){#contato{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contato">
+<div><h2>Deu fome? Chama a Zauza</h2><p>Pedidos, variedades da semana e eventos: tudo pelo WhatsApp.</p><a class="btn" href="https://wa.me/5549998121226">Abrir conversa</a></div>
+<dl><div><dt>WhatsApp</dt><dd>(49) 99812-1226</dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/zauzaveg/">@zauzaveg</a></dd></div><div><dt>Onde</dt><dd>Chapecó, Santa Catarina</dd></div><div><dt>Feiras</dt><dd>As próximas datas saem no Instagram</dd></div></dl>
+</section>
+</main>
+<footer><img src="img/logo-claro.png" alt="Zauza Veg" width="86" height="72" loading="lazy"><span>Cozinha vegana 100% artesanal, Chapecó, SC · <a href="admin/">Administrar</a></span></footer>
+
+<style>
+#barra{position:fixed;z-index:6;left:50%;bottom:14px;transform:translateX(-50%);width:min(620px,calc(100vw - 24px));display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 10px 10px 20px;border-radius:8px;background:#fff;color:var(--tinta);box-shadow:0 0 0 2px var(--tinta),0 10px 30px #0006}
+#barra[hidden]{display:none}#barra span{line-height:1.25}#barra b{display:block}
+dialog{width:min(520px,calc(100vw - 24px));max-height:88vh;padding:24px;border:0;border-radius:8px;background:#fff;color:var(--tinta);overflow:auto}
+dialog::backdrop{background:#0f1408cc}
+dialog h2{font-size:28px;padding-right:50px}
+#fecha{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:inherit}
+#itens>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #cfd3c6}
+#itens small{display:block;color:#3f4636;font-size:15px}
+dialog label{display:block;margin:16px 0 6px;font-weight:700}
+dialog textarea{width:100%;min-height:74px;padding:10px 12px;border:2px solid var(--tinta);border-radius:6px;background:#fff;color:inherit;font:16px/1.4 Cabin,sans-serif}
+#tot{margin:16px 0;font-size:19px;font-weight:700}dialog .btn{width:100%}
+</style>
+<div id="barra" hidden><span><b id="bq"></b><span id="bt"></span></span><button class="btn" id="abre" type="button">Ver pedido</button></div>
+<dialog id="ped" aria-labelledby="pt"><h2 id="pt">Seu pedido</h2><button id="fecha" type="button" aria-label="Fechar">×</button>
+<div id="itens"></div><label for="obs">Observação ou bairro para entrega</label><textarea id="obs"></textarea>
+<div id="tot"></div><a class="btn" id="envia" href="https://wa.me/5549998121226">Enviar pelo WhatsApp</a></dialog>
+
+<script src="config.js"></script>
+<script>
+{
+let PRODUTOS=[];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const FONE='5549998121226',$=i=>document.getElementById(i),brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let ped={},cat='Todos',pronto=false;
+const st=p=>`<div class="st"><button type="button" data-id="${p.id}" data-d="-1" aria-label="Tirar um: ${esc(p.nome)}">−</button><span>${ped[p.id]}</span><button type="button" data-id="${p.id}" data-d="1" aria-label="Mais um: ${esc(p.nome)}">+</button></div>`;
+function filtros(){const cats=['Todos',...new Set(PRODUTOS.map(p=>p.cat).filter(Boolean))];$('filtros').innerHTML=cats.length<3?'':cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
+function lista(){$('lista').innerHTML=PRODUTOS.filter(p=>cat==='Todos'||p.cat===cat).map(p=>`<article class="p"><div class="f">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">`:`<b aria-hidden="true">${esc(p.nome)}</b>`}</div><h3>${esc(p.nome)}</h3><p>${esc(p.txt)}</p><div class="c" id="c-${p.id}"></div></article>`).join('');PRODUTOS.forEach(ctrl)}
+function ctrl(p){const e=$('c-'+p.id);if(e)e.innerHTML=(p.preco?`<strong>${brl(p.preco)}</strong>`:'<span class="q">Consultar</span>')+(ped[p.id]?st(p):`<button type="button" class="add" data-id="${p.id}" data-d="1" aria-label="Adicionar ${esc(p.nome)}">Adicionar</button>`)}
+function resumo(){
+ if(!pronto)return;
+ const it=PRODUTOS.filter(p=>ped[p.id]),n=it.reduce((s,p)=>s+ped[p.id],0),t=it.reduce((s,p)=>s+(p.preco||0)*ped[p.id],0),k=it.some(p=>!p.preco);
+ const tot=t?brl(t)+(k?' + itens a consultar':''):'Valor a consultar';
+ $('barra').hidden=!n;$('bq').textContent=n+(n===1?' item':' itens');$('bt').textContent=tot;$('tot').textContent='Total: '+tot;
+ $('itens').innerHTML=it.map(p=>`<div><span>${esc(p.nome)}<small>${p.preco?brl(p.preco*ped[p.id]):'Consultar'}</small></span>${st(p)}</div>`).join('');
+ const o=$('obs').value.trim();
+ $('envia').href='https://wa.me/'+FONE+'?text='+encodeURIComponent('Oi, Zauza! Quero pedir:\n'+it.map(p=>`• ${ped[p.id]}x ${p.nome}${p.preco?' ('+brl(p.preco*ped[p.id])+')':' (consultar)'}`).join('\n')+'\n\nTotal: '+tot+(o?'\nObs.: '+o:''));
+ if(!n&&$('ped').open)$('ped').close();
+ try{localStorage.setItem('zauza-pedido',JSON.stringify({ped,obs:$('obs').value}))}catch(e){}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.c){cat=b.dataset.c;filtros();lista();document.querySelector('#filtros [aria-pressed=true]').focus()}
+ else if(b.dataset.id){const id=b.dataset.id,box=b.closest('#itens')?'#itens':'#c-'+id;ped[id]=Math.max(0,Math.min(99,(ped[id]||0)+ +b.dataset.d));if(!ped[id])delete ped[id];ctrl(PRODUTOS.find(p=>p.id===id));resumo();(document.querySelector(`${box} [data-id="${id}"][data-d="${b.dataset.d}"]`)||document.querySelector(`${box} button`))?.focus()}
+});
+$('abre').onclick=()=>$('ped').showModal();$('fecha').onclick=()=>$('ped').close();
+$('ped').onclick=e=>{if(e.target===$('ped'))$('ped').close()};
+$('obs').oninput=resumo;
+async function carregar(){
+ try{
+  const r=await fetch(ZAUZA.url+'/rest/v1/produtos?select=id,titulo,descricao,preco,foto,categoria&visivel=is.true&order=ordem,criado_em',{headers:{apikey:ZAUZA.chave}});
+  if(!r.ok)throw new Error(r.status);
+  PRODUTOS=(await r.json()).map(p=>({id:p.id,nome:p.titulo,txt:p.descricao,preco:p.preco===null?null:Number(p.preco),img:p.foto,cat:p.categoria}));
+ }catch(e){console.error('Produtos:',e);$('lista').innerHTML='<p class="av">Não conseguimos carregar os produtos agora. <a href="https://wa.me/'+FONE+'">Peça a lista pelo WhatsApp</a>.</p>';return}
+ try{const s=JSON.parse(localStorage.getItem('zauza-pedido')||'{}');for(const p of PRODUTOS)if(s.ped?.[p.id]>0)ped[p.id]=Math.min(99,s.ped[p.id]|0);$('obs').value=s.obs||''}catch(e){}
+ pronto=true;filtros();
+ if(PRODUTOS.length)lista();else $('lista').innerHTML='<p class="av">Nenhum produto no momento. Chame no WhatsApp para saber das próximas produções.</p>';
+ resumo();
+}
+carregar();
+}
+</script>
+</body>
+</html>
