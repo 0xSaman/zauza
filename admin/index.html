@@ -50,8 +50,9 @@ textarea{min-height:96px;resize:vertical}
 .pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 32px}.pd h3,.cl h3{margin:0;font-size:20px;line-height:1.3}.pd .c{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.pd ul{margin:0;padding:0;list-style:none}.pd .a{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pd select{width:auto;font-weight:700;min-height:46px}
 .st-novo{background:var(--fogo);color:#140800}.st-preparo{background:var(--limao);color:var(--tinta)}.tag.x{margin:0}
 .cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center}
+fieldset{border:0;margin:18px 0 0;padding:0}legend{padding:0;font-weight:700}#cprod{max-height:40vh;overflow:auto;margin-top:10px;border:2px solid var(--tinta);border-radius:6px}#cprod label{display:flex;gap:12px;align-items:center;margin:0;padding:9px 12px;font-weight:500;cursor:pointer}#cprod label+label{border-top:1px solid #cfd3c6}#cprod input{flex:none;width:22px;height:22px;min-height:0;margin:0;accent-color:var(--tinta)}#cprod small{display:block}.mv{width:46px;padding:0}
 .fi{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}.fi input{flex:1 1 220px;width:auto}.fi select{width:auto}
-@media(max-width:620px){.pd,.cl{grid-template-columns:minmax(0,1fr)}.abas button{flex:1;padding:8px 4px}.cl .ac{grid-column:auto}}
+@media(max-width:620px){.pd,.cl{grid-template-columns:minmax(0,1fr)}.abas{gap:0}.abas button{flex:1 1 auto;padding:8px 4px;font-size:15px}.cl .ac{grid-column:auto}}
 @media(max-width:620px){#lista li{grid-template-columns:72px minmax(0,1fr)}#lista .i{width:72px;height:72px}.ac{grid-column:1/-1}.ac button{flex:1}.tp .f{width:100%}}
 dialog{width:min(560px,calc(100vw - 20px));max-height:94vh;padding:24px;border:0;border-radius:8px;color:inherit;overflow:auto}dialog::backdrop{background:#0f1408cc}
 .ft{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center}
@@ -85,13 +86,14 @@ dialog{width:min(560px,calc(100vw - 20px));max-height:94vh;padding:24px;border:0
 <div class="cx" id="negado" hidden><h1>Sem permissão</h1><p style="margin-top:14px">Este e-mail ainda não foi liberado para administrar os produtos. Fale com quem cuida do site.</p></div>
 
 <section id="painel" hidden>
-<div class="abas" id="abas" role="group" aria-label="Seções do painel"><button type="button" data-aba="pedidos">Pedidos</button><button type="button" data-aba="produtos">Produtos</button><button type="button" data-aba="clientes">Clientes</button></div>
+<div class="abas" id="abas" role="group" aria-label="Seções do painel"><button type="button" data-aba="pedidos">Pedidos</button><button type="button" data-aba="produtos">Produtos</button><button type="button" data-aba="categorias">Categorias</button><button type="button" data-aba="clientes">Clientes</button></div>
 <p class="er" id="erLista" role="alert" hidden></p>
 <div id="aba-pedidos"><div class="tp"><div><h1>Pedidos</h1><p class="d" id="contaP"></p></div><button type="button" id="atualiza">Atualizar</button></div>
 <div class="fi"><select id="fPed" aria-label="Mostrar pedidos"><option value="abertos">Em aberto</option><option value="todos">Todos</option></select></div><ul class="li" id="pedidos"></ul></div>
 <div id="aba-clientes" hidden><div class="tp"><div><h1>Clientes</h1><p class="d" id="contaC"></p></div><div class="ac"><button type="button" id="copia">Copiar números</button><button type="button" id="csv">Baixar contatos</button></div></div>
 <p class="d" style="margin-bottom:16px">Os dois botões acima incluem só quem aceitou receber avisos.</p>
 <div class="fi"><input id="busca" type="search" placeholder="Buscar nome, número ou bairro" aria-label="Buscar cliente"><select id="fCli" aria-label="Mostrar clientes"><option value="todos">Todos</option><option value="avisos">Aceitam avisos</option></select></div><ul class="li" id="clientes"></ul></div>
+<div id="aba-categorias" hidden><div class="tp"><div><h1>Categorias</h1><p class="d">São os filtros da lista de produtos no site, nesta ordem. Só aparecem as que têm produto.</p></div><button class="f" type="button" id="novaCat">Criar categoria</button></div><ul class="li" id="categorias"></ul></div>
 <div id="aba-produtos" hidden>
 <div class="tp"><div><h1>Produtos</h1><p class="d" id="conta"></p></div><button class="f" id="novo" type="button">Adicionar produto</button></div>
 <ul id="lista"></ul></div>
@@ -102,13 +104,20 @@ dialog{width:min(560px,calc(100vw - 20px));max-height:94vh;padding:24px;border:0
 <h2 id="dt"></h2>
 <label for="titulo">Título</label><input id="titulo" maxlength="80" required>
 <div style="margin:18px 0 6px;font-weight:700">Foto</div>
-<div class="ft"><img id="prev" alt="Foto do produto"><div><input id="foto" type="file" accept="image/*"><label class="b" for="foto">Escolher foto</label><p class="d" style="margin-top:8px">Aparece quadrada no site, com o centro da imagem.</p></div></div>
+<div class="ft"><img id="prev" alt=""><div><input id="foto" type="file" accept="image/*"><label class="b" for="foto">Escolher foto</label><p class="d" style="margin-top:8px">Aparece quadrada no site, com o centro da imagem.</p></div></div>
 <label for="descricao">Descrição</label><textarea id="descricao" maxlength="300"></textarea>
 <label for="preco">Preço em reais <small>(vazio aparece como “Consultar”)</small></label><input id="preco" inputmode="decimal" placeholder="35,00" autocomplete="off">
-<label for="categoria">Categoria <small>(opcional, vira filtro no site)</small></label><input id="categoria" list="cats" maxlength="40" autocomplete="off"><datalist id="cats"></datalist>
+<label for="categoria">Categoria <small>(opcional, vira filtro no site)</small></label><select id="categoria"></select>
+<div id="catNova" hidden><label for="catNome">Nome da nova categoria</label><input id="catNome" maxlength="40" autocomplete="off"></div>
 <p class="er" id="erForm" role="alert" hidden></p>
 <div class="ro"><button type="button" id="cancela">Cancelar</button><button class="f" id="salva">Salvar</button></div>
 </form></dialog>
+
+<dialog id="dcat" aria-labelledby="dct"><form id="fcat"><h2 id="dct"></h2>
+<label for="cnome">Nome</label><input id="cnome" maxlength="40" required autocomplete="off">
+<fieldset><legend>Produtos desta categoria</legend><p class="d">Cada produto fica em uma categoria. Marcar aqui tira da anterior.</p><div id="cprod"></div></fieldset>
+<p class="er" id="erCat" role="alert" hidden></p>
+<div class="ro"><button type="button" id="cancelaCat">Cancelar</button><button class="f" id="salvaCat">Salvar</button></div></form></dialog>
 
 <dialog id="conf" aria-labelledby="ct"><h2 id="ct"></h2><p style="margin-top:12px" id="cp"></p><p class="er" id="erConf" role="alert" hidden></p>
 <div class="ro"><button type="button" id="nao">Cancelar</button><button type="button" class="pe" id="sim">Excluir</button></div></dialog>
@@ -137,7 +146,7 @@ async function abrir(){
  const {data,error}=await sb.rpc('sou_admin');
  if(error){tela('login');return erro('erLogin',REDE)}
  if(!data)return tela('negado');
- tela('painel');await Promise.all([aba('pedidos'),listar(),verClientes()]);
+ tela('painel');await Promise.all([aba('pedidos'),verCategorias(),verClientes()]);
 }
 async function listar(){
  const {data,error}=await sb.from('produtos').select('*').order('ordem').order('criado_em');
@@ -145,14 +154,13 @@ async function listar(){
  erro('erLista');itens=data;
  const v=itens.filter(p=>p.visivel).length;
  $('conta').textContent=itens.length?`${v} no site${itens.length-v?`, ${itens.length-v} fora do site`:''}`:'Nenhum produto ainda. Adicione o primeiro.';
- $('cats').replaceChildren(...[...new Set(itens.map(p=>p.categoria).filter(Boolean))].map(c=>new Option(c,c)));
  $('lista').replaceChildren(...itens.map(linha));
 }
 function el(t,props={},...f){const e=Object.assign(document.createElement(t),props);e.append(...f);return e}
 function linha(p){
  const foto=p.foto?el('img',{className:'i',src:src(p.foto),alt:'',loading:'lazy'}):el('div',{className:'i'});
  const nome=el('b',{},p.titulo);if(!p.visivel){nome.append(el('span',{className:'tag'},'Fora do site'));foto.classList.add('oc')}
- return el('li',{},foto,el('div',{},nome,el('span',{className:'p'},p.preco===null?'Consultar':brl(p.preco)),el('p',{className:'d'},p.descricao)),
+ return el('li',{},foto,el('div',{},nome,el('span',{className:'p'},p.preco===null?'Consultar':brl(p.preco)),el('span',{className:'d'},' · '+(p.categoria||'Sem categoria')),el('p',{className:'d'},p.descricao)),
   el('div',{className:'ac'},
    el('button',{type:'button',onclick:()=>editar(p),ariaLabel:'Editar '+p.titulo},'Editar'),
    el('button',{type:'button',onclick:e=>visivel(p,e.currentTarget),ariaLabel:(p.visivel?'Ocultar ':'Mostrar ')+p.titulo},p.visivel?'Ocultar':'Mostrar'),
@@ -168,7 +176,7 @@ function mostrarFoto(u){if(prevUrl)URL.revokeObjectURL(prevUrl);prevUrl='';if(u)
 function editar(p){
  atual=p;arquivo=null;$('form').reset();erro('erForm');
  $('dt').textContent=p?'Editar produto':'Novo produto';
- $('titulo').value=p?.titulo||'';$('descricao').value=p?.descricao||'';$('categoria').value=p?.categoria||'';
+ $('titulo').value=p?.titulo||'';$('descricao').value=p?.descricao||'';opcoesCat(p?.categoria||'');
  $('preco').value=p?.preco==null?'':Number(p.preco).toFixed(2).replace('.',',');
  mostrarFoto(src(p?.foto));$('dlg').showModal();
 }
@@ -200,9 +208,16 @@ $('form').onsubmit=async e=>{
  const preco=lerPreco($('preco').value),titulo=$('titulo').value.trim();
  if(!titulo)return erro('erForm','Escreva o título do produto.');
  if(Number.isNaN(preco))return erro('erForm','Preço inválido. Use só números, como 35 ou 28,90.');
- const p=atual,d={titulo,descricao:$('descricao').value.trim(),preco,categoria:$('categoria').value.trim()};
+ let cat=$('categoria').value||null;const novaCat=cat===NOVA?arruma($('catNome').value):'';
+ if(cat===NOVA&&!nomeCatOk(novaCat)){erro('erForm','Escreva o nome da nova categoria (não pode ser “Todos”).');return $('catNome').focus()}
+ const p=atual,d={titulo,descricao:$('descricao').value.trim(),preco};
  $('salva').disabled=true;$('salva').textContent='Salvando…';let nova=null;
  try{
+  if(novaCat){
+   const ja=cats.find(c=>igual(c.nome,novaCat));
+   if(ja)cat=ja.nome;else{const {error}=await sb.rpc('salvar_categoria',{p_id:null,p_nome:novaCat,p_produtos:[]});if(error)throw error;cat=novaCat}
+  }
+  d.categoria=cat;
   if(arquivo){
    const n=crypto.randomUUID()+'.jpg',{error}=await sb.storage.from('produtos').upload(n,arquivo,{contentType:'image/jpeg',cacheControl:'31536000'});
    if(error)throw error;d.foto=nova=BASE+n;
@@ -211,7 +226,7 @@ $('form').onsubmit=async e=>{
   const {data,error}=await (p?sb.from('produtos').update(d).eq('id',p.id):sb.from('produtos').insert(d)).select();
   if(error)throw error;if(!data.length)throw new Error('sem permissão');
   if(nova&&p)tirarFoto(p.foto);
-  $('dlg').close();aviso(p?'Alterações salvas.':'Produto no site.');listar();
+  $('dlg').close();aviso(p?'Alterações salvas.':'Produto no site.');novaCat?verCategorias():listar();
  }catch(x){console.error(x);if(nova)tirarFoto(nova);erro('erForm','Não foi possível salvar. Confira a internet e tente de novo; se continuar, saia e entre outra vez.')}
  $('salva').disabled=false;$('salva').textContent='Salvar';
 };
@@ -224,12 +239,51 @@ const pedirExclusao=p=>confirmar('Excluir produto?',`“${p.titulo}” sai do si
 // --- Abas
 let abaAtual='';
 async function aba(a){abaAtual=a;for(const b of $('abas').children){const on=b.dataset.aba===a;b.setAttribute('aria-pressed',on);$('aba-'+b.dataset.aba).hidden=!on}
- if(a==='pedidos')await verPedidos();if(a==='clientes')await verClientes()}
+ if(a==='pedidos')await verPedidos();if(a==='clientes')await verClientes();if(a==='categorias')await verCategorias()}
 $('abas').onclick=e=>{const b=e.target.closest('button');if(b)aba(b.dataset.aba)};
 const fone=t=>{const d=t.replace(/^55/,'');return d?`(${d.slice(0,2)}) ${d.slice(2,-4)}-${d.slice(-4)}`:''};
 const quando=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
 const endTexto=e=>[`${e.rua}, ${e.numero}${e.complemento?', '+e.complemento:''}`,`${e.bairro}, ${e.cidade}/${e.uf}${e.cep?', CEP '+e.cep:''}`];
 const link=(href,t)=>el('a',{className:'b',href,target:'_blank',rel:'noopener'},t);
+
+// --- Categorias
+let cats=[];const NOVA='__nova__';
+const arruma=t=>t.trim().replace(/\s+/g,' '),igual=(a,b)=>a.toLowerCase()===b.toLowerCase(),nomeCatOk=t=>!!t&&!igual(t,'todos');
+async function verCategorias(){
+ const {data,error}=await sb.from('categorias').select('*').order('ordem').order('nome');if(error)return erro('erLista',REDE);
+ cats=data;await listar();mostrarCategorias();
+}
+function mostrarCategorias(){$('categorias').replaceChildren(...(cats.length?cats.map(categoria):[el('li',{},'Nenhuma categoria ainda. Crie a primeira.')]))}
+function categoria(c,i){
+ const ps=itens.filter(p=>p.categoria===c.nome),mover=(d,t,r)=>el('button',{type:'button',className:'mv',ariaLabel:r+' '+c.nome,disabled:!cats[i+d],onclick:()=>moverCat(i,d)},t);
+ return el('li',{className:'cl'},el('div',{},el('h3',{},c.nome),el('div',{className:'d'},ps.length?`${ps.length} ${ps.length===1?'produto':'produtos'}: ${ps.map(p=>p.titulo).join(', ')}`:'Nenhum produto. Ainda não aparece no site.')),
+  el('div',{className:'ac'},mover(-1,'↑','Subir'),mover(1,'↓','Descer'),el('button',{type:'button',ariaLabel:'Editar '+c.nome,onclick:()=>editarCat(c)},'Editar'),
+   el('button',{type:'button',className:'pe',ariaLabel:'Excluir '+c.nome,onclick:()=>confirmar('Excluir categoria?',ps.length?`“${c.nome}” some dos filtros. ${ps.length===1?'O produto dela continua':`Os ${ps.length} produtos dela continuam`} no site, sem categoria.`:`“${c.nome}” será apagada.`,async()=>{const {data,error}=await sb.from('categorias').delete().eq('id',c.id).select('id');if(error||!data.length)return false;aviso('Categoria excluída.');verCategorias();return true})},'Excluir')));
+}
+async function moverCat(i,d){
+ const l=[...cats];[l[i],l[i+d]]=[l[i+d],l[i]];cats=l;mostrarCategorias();
+ $('categorias').children[i+d]?.querySelectorAll('.mv')[d<0?0:1]?.focus();
+ const {error}=await sb.rpc('ordenar_categorias',{p_ids:l.map(c=>c.id)});if(error){erro('erLista',REDE);verCategorias()}
+}
+function opcoesCat(v){$('categoria').replaceChildren(new Option('Sem categoria',''),...cats.map(c=>new Option(c.nome,c.nome)),new Option('+ Criar nova categoria',NOVA));$('categoria').value=v;$('catNova').hidden=true}
+$('categoria').onchange=()=>{const n=$('categoria').value===NOVA;$('catNova').hidden=!n;if(n)$('catNome').focus()};
+let catAtual=null;
+function editarCat(c){
+ catAtual=c;erro('erCat');$('dct').textContent=c?'Editar categoria':'Nova categoria';$('cnome').value=c?.nome||'';
+ $('cprod').replaceChildren(...itens.map(p=>el('label',{},el('input',{type:'checkbox',value:p.id,checked:!!c&&p.categoria===c.nome}),el('span',{},p.titulo,el('small',{},p.categoria&&p.categoria!==c?.nome?'Hoje em '+p.categoria:'')))));
+ $('dcat').showModal();$('cprod').scrollTop=0;
+}
+$('novaCat').onclick=()=>editarCat(null);$('cancelaCat').onclick=()=>$('dcat').close();
+$('fcat').onsubmit=async e=>{
+ e.preventDefault();erro('erCat');const nome=arruma($('cnome').value);
+ if(!nomeCatOk(nome))return erro('erCat','Escolha outro nome. “Todos” já é usado pelo site.');
+ if(cats.some(c=>c.id!==catAtual?.id&&igual(c.nome,nome)))return erro('erCat','Já existe uma categoria com esse nome.');
+ $('salvaCat').disabled=true;
+ const {error}=await sb.rpc('salvar_categoria',{p_id:catAtual?.id||null,p_nome:nome,p_produtos:[...$('cprod').querySelectorAll('input:checked')].map(i=>i.value)});
+ $('salvaCat').disabled=false;
+ if(error){console.error(error);return erro('erCat',error.code==='23505'?'Já existe uma categoria com esse nome.':REDE)}
+ $('dcat').close();aviso('Categoria salva.');verCategorias();
+};
 
 // --- Pedidos
 const NOMES={novo:'Novo',preparo:'Em preparo',concluido:'Concluído',cancelado:'Cancelado'};
@@ -310,7 +364,7 @@ $('nova').onsubmit=async e=>{
  if(error)return erro('erNova',error.code==='weak_password'?'Senha fraca. Use uma mais longa.':error.code==='same_password'?'Use uma senha diferente da anterior.':'Não deu para salvar. Peça um novo link e tente de novo.');
  $('senha2').value='';aviso('Senha salva.');abrir();
 };
-$('sair').onclick=async()=>{await sb.auth.signOut({scope:'local'});itens=[];clientes=[];for(const l of ['lista','pedidos','clientes'])$(l).replaceChildren();tela('login')};
+$('sair').onclick=async()=>{await sb.auth.signOut({scope:'local'});itens=[];clientes=[];cats=[];for(const l of ['lista','pedidos','clientes','categorias'])$(l).replaceChildren();tela('login')};
 (async()=>{
  const {data:{session}}=await sb.auth.getSession();
  if(recupera&&session)return tela('nova');

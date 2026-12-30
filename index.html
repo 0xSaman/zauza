@@ -246,9 +246,10 @@ form textarea{min-height:74px;display:block}fieldset{border:0;margin:0;padding:0
 let PRODUTOS=[];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const FONE='5549998121226',$=i=>document.getElementById(i),brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-let ped={},cat='Todos',pronto=false;
+let ped={},cat='Todos',pronto=false,ordemCat=[];
+const pos=c=>c==='Todos'?-1:ordemCat.includes(c)?ordemCat.indexOf(c):999;
 const st=p=>`<div class="st"><button type="button" data-id="${p.id}" data-d="-1" aria-label="Tirar um: ${esc(p.nome)}">−</button><span>${ped[p.id]}</span><button type="button" data-id="${p.id}" data-d="1" aria-label="Mais um: ${esc(p.nome)}">+</button></div>`;
-function filtros(){const cats=['Todos',...new Set(PRODUTOS.map(p=>p.cat).filter(Boolean))];$('filtros').innerHTML=cats.length<3?'':cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
+function filtros(){const cats=['Todos',...new Set(PRODUTOS.map(p=>p.cat).filter(Boolean))].sort((a,b)=>pos(a)-pos(b));$('filtros').innerHTML=cats.length<3?'':cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
 function lista(){$('lista').innerHTML=PRODUTOS.filter(p=>cat==='Todos'||p.cat===cat).map(p=>`<article class="p"><div class="f">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">`:`<b aria-hidden="true">${esc(p.nome)}</b>`}</div><h3>${esc(p.nome)}</h3><p>${esc(p.txt)}</p><div class="c" id="c-${p.id}"></div></article>`).join('');PRODUTOS.forEach(ctrl)}
 function ctrl(p){const e=$('c-'+p.id);if(e)e.innerHTML=(p.preco?`<strong>${brl(p.preco)}</strong>`:'<span class="q">Consultar</span>')+(ped[p.id]?st(p):`<button type="button" class="add" data-id="${p.id}" data-d="1" aria-label="Adicionar ${esc(p.nome)}">Adicionar</button>`)}
 function resumo(){
@@ -321,9 +322,11 @@ $('lst').onsubmit=async e=>{
 };
 async function carregar(){
  try{
+  const oc=fetch(ZAUZA.url+'/rest/v1/categorias?select=nome&order=ordem,nome',{headers:{apikey:ZAUZA.chave}}).then(r=>r.ok?r.json():[]).catch(()=>[]);
   const r=await fetch(ZAUZA.url+'/rest/v1/produtos?select=id,titulo,descricao,preco,foto,categoria&visivel=is.true&order=ordem,criado_em',{headers:{apikey:ZAUZA.chave}});
   if(!r.ok)throw new Error(r.status);
   PRODUTOS=(await r.json()).map(p=>({id:p.id,nome:p.titulo,txt:p.descricao,preco:p.preco===null?null:Number(p.preco),img:p.foto,cat:p.categoria}));
+  ordemCat=(await oc).map(c=>c.nome);
  }catch(e){console.error('Produtos:',e);$('lista').innerHTML='<p class="av">Não conseguimos carregar os produtos agora. <a href="https://wa.me/'+FONE+'">Peça a lista pelo WhatsApp</a>.</p>';return}
  try{const s=JSON.parse(localStorage.getItem('zauza-pedido')||'{}');for(const p of PRODUTOS)if(s.ped?.[p.id]>0)ped[p.id]=Math.min(99,s.ped[p.id]|0)}catch(e){}
  pronto=true;filtros();
