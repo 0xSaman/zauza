@@ -8,9 +8,15 @@ Site da Zauza (Chapecó, SC) com compra pelo site e painel para o próprio Zauza
 - `config.js`: endereço e chave pública do Supabase
 - `supabase/schema.sql`: produtos, regras de acesso e fotos
 - `supabase/categorias.sql`: categorias dos produtos (rodar depois do schema.sql)
+- `supabase/pix-avisos.sql`: Pix, taxa de entrega e aviso de pedido novo (rodar por último)
+- `pix.js` e `qr.js`: código Pix copia e cola e QR Code
 - `supabase/clientes.sql`: clientes, pedidos e lista de avisos (rodar depois do schema.sql)
 
 É tudo estático e fica hospedado na Vercel: cada envio para a branch `main` publica sozinho. Não precisa de build.
+
+## Pix e avisos
+
+Tudo é preenchido no painel, em Ajustes: chave Pix, nome, cidade, taxa de entrega em Chapecó e destino dos avisos. O Pix aparece no site quando o valor está fechado (sem itens "Consultar" e com a entrega definida). O site não confirma pagamento sozinho: confira no banco e marque como pago no painel.
 
 ## Liberar alguém no painel
 
