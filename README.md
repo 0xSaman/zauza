@@ -16,7 +16,7 @@ Site da Zauza (Chapecó, SC) com compra pelo site e painel para o próprio Zauza
 
 ## Pix e avisos
 
-Tudo é preenchido no painel, em Ajustes: chave Pix, nome, cidade, taxa de entrega em Chapecó e destino dos avisos. O Pix aparece no site quando o valor está fechado (sem itens "Consultar" e com a entrega definida). O site não confirma pagamento sozinho: confira no banco e marque como pago no painel.
+Tudo é preenchido no painel, em Ajustes: chave Pix, nome, cidade, taxa de entrega em Chapecó e destino dos avisos. O Pix aparece com o valor assim que o cliente clica em Comprar; o pedido só é registrado, e o Zauza avisado, quando ele confirma a compra. Produto sem preço não tem Comprar, só "Perguntar". O site não confirma pagamento sozinho: confira no banco e marque como pago no painel.
 
 ## Liberar alguém no painel
 

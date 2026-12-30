@@ -29,12 +29,16 @@ create policy "admin edita ajustes" on public.ajustes for update to authenticate
 alter table public.pedidos add column if not exists taxa numeric(10,2);
 alter table public.pedidos add column if not exists confirmado_em timestamptz;
 alter table public.pedidos add column if not exists pago_em timestamptz;
+-- O cliente disse que pagou (falta conferir no banco) e o código que vai no Pix dele.
+alter table public.pedidos add column if not exists pix_informado boolean not null default false;
+alter table public.pedidos add column if not exists pix_ref text;
 grant update (total, a_consultar, confirmado_em, pago_em) on public.pedidos to authenticated;
 
--- O site só precisa saber a taxa e se há Pix. A chave só vai junto com um pedido de valor fechado.
+-- O que o site precisa para mostrar o Pix ao clicar em Comprar. A chave fica visível para quem compra.
 create or replace function public.loja() returns jsonb
 language sql stable security definer set search_path = '' as $$
-  select jsonb_build_object('taxa_entrega', taxa_entrega, 'pix', pix_chave is not null) from public.ajustes;
+  select jsonb_build_object('taxa_entrega', taxa_entrega, 'pix', case when pix_chave is not null then
+    jsonb_build_object('chave', pix_chave, 'nome', pix_nome, 'cidade', pix_cidade) end) from public.ajustes;
 $$;
 revoke all on function public.loja() from public;
 grant execute on function public.loja() to anon, authenticated;
@@ -68,9 +72,9 @@ language plpgsql security definer set search_path = '' as $$
 declare a public.ajustes;
 begin
   select * into a from public.ajustes;
-  perform private.avisar(a, 'Pedido novo nº ' || new.id || ' (' || case when new.entrega then 'entrega' else 'retirada' end || '). '
+  perform private.avisar(a, 'Compra confirmada nº ' || new.id || ' (' || case when new.entrega then 'entrega' else 'retirada' end || '). '
     || case when new.a_consultar then case when new.total > 0 then private.reais(new.total) || ' + itens a consultar' else 'Valor a consultar' end else private.reais(new.total) end
-    || '. Veja no painel: https://zauzaveg.vercel.app/admin/');
+    || '. ' || case when new.pix_informado then 'O cliente diz que pagou o Pix: confira no banco. ' else '' end || 'Painel: https://zauzaveg.vercel.app/admin/');
   return new;
 end $$;
 revoke all on function private.pedido_novo() from public;
@@ -111,7 +115,7 @@ language plpgsql security definer set search_path = '' as $$
 declare
   v_nome text; v_fone text; v_ent boolean; v_end jsonb; v_itens jsonb; v_total numeric; v_cons boolean;
   v_pedidos int; v_achados int; v_aceita boolean; v_cli uuid; v_num bigint;
-  v_aj public.ajustes; v_taxa numeric; v_combinar boolean := false; v_pix jsonb;
+  v_aj public.ajustes; v_taxa numeric; v_combinar boolean := false;
 begin
   if dados is null or jsonb_typeof(dados) <> 'object' or length(dados::text) > 8000 then raise exception 'dados_invalidos'; end if;
   v_nome := private.limpa(dados->>'nome', 80);
@@ -141,10 +145,11 @@ begin
     from ped left join public.produtos p on p.id = ped.id and p.visivel and ped.qtd between 1 and 99;
   if v_achados <> v_pedidos then raise exception 'produto_indisponivel'; end if;
 
-  -- Taxa de entrega: só dentro de Chapecó e se estiver definida nos ajustes. Fora disso, fica a combinar.
+  -- A taxa definida nos ajustes entra em toda entrega. Sem taxa, ou fora de Chapecó, a diferença fica a combinar.
   select * into v_aj from public.ajustes;
   if v_ent then
-    if v_aj.taxa_entrega is not null and translate(lower(v_end->>'cidade'), 'óò', 'oo') = 'chapeco' then v_taxa := v_aj.taxa_entrega; else v_combinar := true; end if;
+    v_taxa := v_aj.taxa_entrega;
+    v_combinar := v_taxa is null or translate(lower(v_end->>'cidade'), 'óò', 'oo') <> 'chapeco';
   end if;
   v_total := v_total + coalesce(v_taxa, 0);
 
@@ -161,14 +166,11 @@ begin
     aceite_em = case when excluded.aceita_avisos and not c.aceita_avisos then now() else c.aceite_em end
   returning id into v_cli;
 
-  insert into public.pedidos (cliente_id, nome, telefone, entrega, endereco, itens, total, a_consultar, observacao, taxa)
-  values (v_cli, v_nome, v_fone, v_ent, v_end, v_itens, v_total, v_cons, private.limpa(dados->>'observacao', 500), v_taxa)
+  insert into public.pedidos (cliente_id, nome, telefone, entrega, endereco, itens, total, a_consultar, observacao, taxa, pix_informado, pix_ref)
+  values (v_cli, v_nome, v_fone, v_ent, v_end, v_itens, v_total, v_cons, private.limpa(dados->>'observacao', 500), v_taxa,
+    coalesce((dados->>'pix_pago')::boolean, false) and v_aj.pix_chave is not null, left(regexp_replace(coalesce(dados->>'pix_ref', ''), '[^A-Za-z0-9]', '', 'g'), 25))
   returning id into v_num;
-  -- O Pix só aparece quando o valor está fechado.
-  if v_aj.pix_chave is not null and not v_cons and not v_combinar and v_total > 0 then
-    v_pix := jsonb_build_object('chave', v_aj.pix_chave, 'nome', v_aj.pix_nome, 'cidade', v_aj.pix_cidade);
-  end if;
-  return jsonb_build_object('numero', v_num, 'itens', v_itens, 'taxa', v_taxa, 'frete_a_combinar', v_combinar, 'total', v_total, 'a_consultar', v_cons, 'pix', v_pix);
+  return jsonb_build_object('numero', v_num, 'itens', v_itens, 'taxa', v_taxa, 'frete_a_combinar', v_combinar, 'total', v_total, 'a_consultar', v_cons);
 end $$;
 revoke all on function public.fazer_pedido(jsonb) from public;
 grant execute on function public.fazer_pedido(jsonb) to anon, authenticated;

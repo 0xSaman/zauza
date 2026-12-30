@@ -104,10 +104,10 @@ header .btn{min-height:44px;padding:8px 18px;font-size:16px}
 @media(max-width:560px){#lista{grid-template-columns:1fr 1fr;gap:26px 12px}.p .c{flex-direction:column;align-items:stretch}.p h3{font-size:17px}.p p{font-size:15px}.st{justify-content:space-between}.p .f b{font-size:24px}}
 </style>
 <section class="band" id="produtos">
-<div class="duas" style="margin:0"><h2>Leve a Zauza para a sua cozinha</h2><p>Escolha os itens, informe seus dados e finalize aqui no site. A Zauza confirma o pedido e combina a entrega com você.</p></div>
+<div class="duas" style="margin:0"><h2>Leve a Zauza para a sua cozinha</h2><p>Clique em Comprar, pague com Pix e confirme. Simples assim.</p></div>
 <div class="filtros" id="filtros" role="group" aria-label="Filtrar produtos"></div>
 <div id="lista" aria-live="polite"><p>Carregando produtos…</p></div>
-<p class="nota">Itens marcados com “Consultar” têm o valor confirmado antes da entrega. Ficou com dúvida sobre algum produto? <a href="https://wa.me/5549998121226?text=Oi%2C%20Zauza!%20Tenho%20uma%20d%C3%BAvida.">Pergunte no WhatsApp</a>.</p>
+<p class="nota">Ficou com dúvida sobre algum produto? <a href="https://wa.me/5549998121226?text=Oi%2C%20Zauza!%20Tenho%20uma%20d%C3%BAvida.">Pergunte no WhatsApp</a>.</p>
 </section>
 
 <style>
@@ -210,38 +210,36 @@ form textarea{min-height:74px;display:block}fieldset{border:0;margin:0;padding:0
 .gr{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.gr .t{grid-column:1/-1}.ro{display:flex;gap:10px;margin-top:20px}
 .op{display:flex;gap:10px;position:relative}.op input{position:absolute;opacity:0;width:1px;min-height:0;height:1px;padding:0}.op label{flex:1;margin:0;padding:11px;text-align:center;border:2px solid var(--tinta);border-radius:6px;cursor:pointer}.op input:checked+label{background:var(--tinta);color:#fff}.op input:focus-visible+label{outline:3px solid var(--fogo);outline-offset:2px}
 .ck{display:flex;gap:12px;align-items:flex-start;margin-top:16px}.ck input{flex:none;width:24px;height:24px;min-height:0;margin:0;accent-color:var(--tinta)}.ck label{margin:0;font-weight:500;line-height:1.35}
-#feito{margin:16px 0 22px;font-size:18px}#feito ul{list-style:none;margin:14px 0;padding:12px 0;border-block:2px solid var(--tinta)}#feito li{padding:3px 0}#feito p+p{margin-top:10px}#pixb{margin-bottom:22px;padding-top:4px}#pixb h3{font-size:20px}#pixb p{margin-top:8px;font-size:16px}#pixq{width:min(230px,70vw);margin:12px auto}#pixq svg{display:block;width:100%;height:auto}#pixc{min-height:0;height:92px;font-size:14px;word-break:break-all;margin-top:10px;width:100%;padding:10px 12px;border:2px solid var(--tinta);border-radius:6px;background:#fff;color:inherit;resize:none}#pixb .btn{margin-top:10px}#p3 .btn.sec{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}#p3 .btn.sec:hover{background:#eef4e6}#frete{margin-top:18px;font-weight:700}.btn:disabled{opacity:.6;cursor:default}
+#feito{margin:16px 0 22px;font-size:18px}#feito ul{list-style:none;margin:14px 0;padding:12px 0;border-block:2px solid var(--tinta)}#feito li{padding:3px 0}#feito p+p{margin-top:10px}#p1 h3{font-size:21px}#h2d{margin-top:26px}#tot small{display:block;font-size:15px;font-weight:400;color:#3f4636}#tot b{font-size:24px}#pixb{background:var(--osso);border-radius:6px;padding:18px!important;margin:0!important}#pixb details{margin-top:12px}#pixb summary{min-height:32px;font-weight:600;cursor:pointer}#envia{margin-top:22px}#fim{margin-top:10px}.per{display:inline-flex;align-items:center;text-decoration:none;background:none;box-shadow:inset 0 0 0 2px var(--tinta)}.per:hover{background:#eef4e6}form label small{font-weight:400}#pt:focus{outline:0}#pixb{margin-bottom:22px;padding-top:4px}#pixb h3{font-size:20px}#pixb p{margin-top:8px;font-size:16px}#pixq{width:min(230px,70vw);margin:12px auto}#pixq svg{display:block;width:100%;height:auto}#pixc{position:absolute;left:-9999px;width:1px;height:1px;min-height:0}#pixb .btn{margin-top:10px}#p3 .btn.sec{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}#p3 .btn.sec:hover{background:#eef4e6}#frete{margin-top:18px;font-weight:700}.btn:disabled{opacity:.6;cursor:default}
 #tot{margin:16px 0;font-size:19px;font-weight:700}dialog .btn{width:100%}dialog .btn.vaz:hover{background:#eef4e6}[hidden]{display:none!important}
 </style>
-<div id="barra" hidden><span><b id="bq"></b><span id="bt"></span></span><button class="btn" id="abre" type="button">Ver pedido</button></div>
-<dialog id="ped" aria-labelledby="pt"><h2 id="pt">Seu pedido</h2><button id="fecha" type="button" aria-label="Fechar">×</button>
-<div id="p1"><div id="itens"></div><div id="tot"></div><button class="btn" id="segue" type="button">Continuar</button></div>
-<form id="p2" hidden>
-<p class="s">O Zauza usa estes dados para entregar e falar com você.</p>
-<label for="nome">Nome e sobrenome</label><input id="nome" autocomplete="name" maxlength="80" required minlength="2">
-<label for="fone">WhatsApp com DDD</label><input id="fone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(49) 99999-9999" required>
+<div id="barra" hidden><span><b id="bq"></b><span id="bt"></span></span><button class="btn" id="abre" type="button">Finalizar compra</button></div>
+<dialog id="ped" aria-labelledby="pt"><h2 id="pt" tabindex="-1">Sua compra</h2><button id="fecha" type="button" aria-label="Fechar">×</button>
+<form id="p1">
+<div id="itens"></div>
 <fieldset><legend>Como quer receber?</legend><div class="op"><input type="radio" name="ent" id="entrega" checked><label for="entrega">Entrega</label><input type="radio" name="ent" id="retirada"><label for="retirada">Vou retirar</label></div></fieldset>
+<div id="tot" role="status"></div>
+<div id="pixb"><h3>1. Pague com Pix</h3><p id="pixn"></p>
+<button class="btn" id="pixk" type="button">Copiar código Pix</button>
+<details id="pixd"><summary>Mostrar QR Code</summary><div id="pixq" role="img" aria-label="QR Code do Pix"></div></details>
+<textarea id="pixc" readonly aria-label="Código Pix copia e cola" tabindex="-1"></textarea></div>
+<h3 id="h2d">2. Seus dados</h3>
+<label for="nome">Nome</label><input id="nome" autocomplete="name" maxlength="80" required minlength="2">
+<label for="fone">WhatsApp com DDD</label><input id="fone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(49) 99999-9999" required>
 <div id="ende" class="gr">
 <div><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="89800-000"></div>
-<div><label for="bairro">Bairro</label><input id="bairro" autocomplete="address-level3" maxlength="80" required></div>
-<div class="t"><label for="rua">Rua</label><input id="rua" autocomplete="address-line1" maxlength="120" required></div>
 <div><label for="numero">Número</label><input id="numero" maxlength="15" required></div>
-<div><label for="compl">Complemento</label><input id="compl" autocomplete="address-line2" maxlength="80" placeholder="Apto, bloco"></div>
+<div class="t"><label for="rua">Rua</label><input id="rua" autocomplete="address-line1" maxlength="120" required></div>
+<div><label for="bairro">Bairro</label><input id="bairro" autocomplete="address-level3" maxlength="80" required></div>
 <div><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2" maxlength="80" value="Chapecó" required></div>
-<div><label for="uf">Estado</label><input id="uf" autocomplete="address-level1" maxlength="2" value="SC" required></div>
-<div class="t"><label for="ref">Ponto de referência</label><input id="ref" maxlength="160"></div>
+<div class="t"><label for="compl">Complemento <small>(opcional)</small></label><input id="compl" autocomplete="address-line2" maxlength="80" placeholder="Apto, bloco, referência"></div>
 </div>
-<label for="obs">Observação</label><textarea id="obs" maxlength="500" placeholder="Melhor horário, troco, alergias"></textarea>
-<div class="ck"><input type="checkbox" id="avisos"><label for="avisos">Quero receber avisos de produtos disponíveis no WhatsApp</label></div>
-<div class="ck"><input type="checkbox" id="lembrar"><label for="lembrar">Lembrar meus dados neste aparelho</label></div>
-<p id="frete" role="status"></p>
+<div class="ck"><input type="checkbox" id="avisos"><label for="avisos">Quero receber avisos de produtos no WhatsApp</label></div>
 <p class="er" id="erP" role="alert" hidden></p>
-<div class="ro"><button class="btn vaz" id="volta" type="button">Voltar</button><button class="btn" id="envia">Finalizar pedido</button></div>
-<p class="s">Ao enviar, você concorda com a <a href="privacidade/" target="_blank">política de privacidade</a>.</p>
+<button class="btn" id="envia">Já paguei, confirmar compra</button>
+<p class="s"><span id="nt"></span>Ao confirmar, você concorda com a <a href="privacidade/" target="_blank">política de privacidade</a>.</p>
 </form>
-<div id="p3" hidden><div id="feito" role="status"></div>
-<div id="pixb" hidden><h3>Pague com Pix</h3><p>Abra o app do seu banco e leia o QR Code, ou copie o código. O valor já vai preenchido.</p><div id="pixq" role="img" aria-label="QR Code do Pix"></div><textarea id="pixc" readonly aria-label="Código Pix copia e cola"></textarea><button class="btn" id="pixk" type="button">Copiar código Pix</button><p id="pixn"></p></div>
-<button class="btn" id="fim" type="button">Voltar ao site</button><p class="s">Alguma dúvida sobre o pedido? <a id="zap" href="https://wa.me/5549998121226?text=Oi%2C%20Zauza!%20Tenho%20uma%20d%C3%BAvida.">Pergunte no WhatsApp</a>.</p></div></dialog>
+<div id="p3" hidden><div id="feito" role="status"></div><a class="btn" id="zap" href="https://wa.me/5549998121226">Enviar no WhatsApp</a><button class="btn sec" id="fim" type="button">Voltar ao site</button></div></dialog>
 
 <script src="config.js"></script>
 <script src="qr.js"></script>
@@ -251,83 +249,84 @@ form textarea{min-height:74px;display:block}fieldset{border:0;margin:0;padding:0
 let PRODUTOS=[];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const FONE='5549998121226',$=i=>document.getElementById(i),brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-let ped={},cat='Todos',pronto=false,ordemCat=[];
+let ped={},cat='Todos',pronto=false,ordemCat=[],LOJA={};
 const pos=c=>c==='Todos'?-1:ordemCat.includes(c)?ordemCat.indexOf(c):999;
 const st=p=>`<div class="st"><button type="button" data-id="${p.id}" data-d="-1" aria-label="Tirar um: ${esc(p.nome)}">−</button><span>${ped[p.id]}</span><button type="button" data-id="${p.id}" data-d="1" aria-label="Mais um: ${esc(p.nome)}">+</button></div>`;
 function filtros(){const cats=['Todos',...new Set(PRODUTOS.map(p=>p.cat).filter(Boolean))].sort((a,b)=>pos(a)-pos(b));$('filtros').innerHTML=cats.length<3?'':cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
 function lista(){$('lista').innerHTML=PRODUTOS.filter(p=>cat==='Todos'||p.cat===cat).map(p=>`<article class="p"><div class="f">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">`:`<b aria-hidden="true">${esc(p.nome)}</b>`}</div><h3>${esc(p.nome)}</h3><p>${esc(p.txt)}</p><div class="c" id="c-${p.id}"></div></article>`).join('');PRODUTOS.forEach(ctrl)}
-function ctrl(p){const e=$('c-'+p.id);if(e)e.innerHTML=(p.preco?`<strong>${brl(p.preco)}</strong>`:'<span class="q">Consultar</span>')+(ped[p.id]?st(p):`<button type="button" class="add" data-id="${p.id}" data-d="1" aria-label="Adicionar ${esc(p.nome)}">Adicionar</button>`)}
+function ctrl(p){const e=$('c-'+p.id);if(e)e.innerHTML=p.preco?`<strong>${brl(p.preco)}</strong><button type="button" class="add" data-comprar="${p.id}" aria-label="Comprar ${esc(p.nome)}">Comprar</button>`:`<span class="q">Consultar</span><a class="add per" href="https://wa.me/${FONE}?text=${encodeURIComponent('Oi, Zauza! Qual o preço de '+p.nome+'?')}" aria-label="Perguntar o preço de ${esc(p.nome)}">Perguntar</a>`}
 function resumo(){
  if(!pronto)return;
- const it=PRODUTOS.filter(p=>ped[p.id]),n=it.reduce((s,p)=>s+ped[p.id],0),t=it.reduce((s,p)=>s+(p.preco||0)*ped[p.id],0),k=it.some(p=>!p.preco);
- const tot=t?brl(t)+(k?' + itens a consultar':''):'Valor a consultar';
- $('barra').hidden=!n;$('bq').textContent=n+(n===1?' item':' itens');$('bt').textContent=tot;$('tot').textContent='Total: '+tot;
- $('itens').innerHTML=it.map(p=>`<div><span>${esc(p.nome)}<small>${p.preco?brl(p.preco*ped[p.id]):'Consultar'}</small></span>${st(p)}</div>`).join('');
- if(!n&&$('ped').open&&$('p3').hidden)$('ped').close();
+ const it=PRODUTOS.filter(p=>ped[p.id]),n=it.reduce((s,p)=>s+ped[p.id],0);
+ $('barra').hidden=!n;$('bq').textContent=n+(n===1?' item':' itens');$('bt').textContent=brl(it.reduce((s,p)=>s+p.preco*ped[p.id],0));
+ $('itens').innerHTML=it.map(p=>`<div><span>${esc(p.nome)}<small>${brl(p.preco*ped[p.id])}</small></span>${st(p)}</div>`).join('');
+ if($('ped').open&&!$('p1').hidden){if(n)cobranca();else $('ped').close()}
  try{localStorage.setItem('zauza-pedido',JSON.stringify({ped}))}catch(e){}
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.c){cat=b.dataset.c;filtros();lista();document.querySelector('#filtros [aria-pressed=true]').focus()}
- else if(b.dataset.id){const id=b.dataset.id,box=b.closest('#itens')?'#itens':'#c-'+id;ped[id]=Math.max(0,Math.min(99,(ped[id]||0)+ +b.dataset.d));if(!ped[id])delete ped[id];ctrl(PRODUTOS.find(p=>p.id===id));resumo();(document.querySelector(`${box} [data-id="${id}"][data-d="${b.dataset.d}"]`)||document.querySelector(`${box} button`))?.focus()}
+ else if(b.dataset.comprar){ped[b.dataset.comprar]||=1;resumo();abrirCompra()}
+ else if(b.dataset.id){const id=b.dataset.id;ped[id]=Math.max(0,Math.min(99,(ped[id]||0)+ +b.dataset.d));if(!ped[id])delete ped[id];resumo();(document.querySelector(`#itens [data-id="${id}"][data-d="${b.dataset.d}"]`)||document.querySelector('#itens button'))?.focus()}
 });
-$('abre').onclick=()=>{passo(1);$('ped').showModal()};$('fecha').onclick=()=>$('ped').close();
+$('fecha').onclick=()=>$('ped').close();
 $('ped').onclick=e=>{if(e.target===$('ped'))$('ped').close()};
-// --- Dados do cliente e envio
-const passo=n=>{for(const i of [1,2,3])$('p'+i).hidden=i!==n;$('pt').textContent=['Seu pedido','Seus dados','Pedido recebido'][n-1];$('ped').scrollTop=0};
+// --- Compra: Pix com o valor na hora, dados e confirmação, tudo em uma tela
 const msg=(id,t)=>{$(id).textContent=t||'';$(id).hidden=!t};
 const digitos=t=>{let d=t.replace(/\D/g,'');if(d.length>11&&d.startsWith('55'))d=d.slice(2);return d};
 const foneOk=t=>/^[1-9][1-9]([2-5]\d{7}|9\d{8})$/.test(digitos(t));
 const mascara=e=>{const d=digitos(e.target.value);if(foneOk(d))e.target.value=`(${d.slice(0,2)}) ${d.slice(2,-4)}-${d.slice(-4)}`};
-const ERROS={telefone_invalido:'Confira o WhatsApp: precisa do DDD e do número completo.',nome_invalido:'Escreva seu nome.',endereco_invalido:'Complete rua, número, bairro e cidade.',produto_indisponivel:'Algum item acabou de sair da lista. Atualize a página e escolha os itens de novo.',muitos_pedidos:'Recebemos muitos pedidos agora há pouco. Tente de novo daqui a pouco.'};
-const CAMPOS=['nome','fone','cep','rua','numero','compl','bairro','cidade','uf','ref'];
+const ERROS={telefone_invalido:'Confira o WhatsApp: precisa do DDD e do número completo.',nome_invalido:'Escreva seu nome.',endereco_invalido:'Complete rua, número, bairro e cidade.'};
 async function rpc(f,corpo){
  const r=await fetch(ZAUZA.url+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:ZAUZA.chave,'content-type':'application/json'},body:JSON.stringify(corpo)});
  const t=await r.text(),j=t?JSON.parse(t):null;if(!r.ok)throw Object.assign(new Error(j?.message||r.status),{codigo:j?.message});return j;
 }
-function modo(){const e=$('entrega').checked;$('ende').hidden=!e;for(const c of ['rua','numero','bairro','cidade','uf'])$(c).required=e}
-let LOJA={};
-const local=()=>$('cidade').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')==='chapeco';
-function frete(){
- const it=PRODUTOS.filter(p=>ped[p.id]),k=it.some(p=>!p.preco),e=$('entrega').checked,tx=e&&LOJA.taxa_entrega!=null&&local()?+LOJA.taxa_entrega:null,t=it.reduce((s,p)=>s+(p.preco||0)*ped[p.id],0)+(tx||0);
- $('frete').textContent=(e?(tx===null?'Entrega: valor a combinar. ':tx?`Entrega: ${brl(tx)}. `:'Entrega grátis. '):'')+'Total: '+(t?brl(t)+(k?' + itens a consultar':''):'a consultar');
+const novaRef=()=>'ZAUZA'+[...crypto.getRandomValues(new Uint8Array(6))].map(b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
+let ref=novaRef(),uf='SC';
+const fora=()=>$('cidade').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')!=='chapeco';
+function conta(){
+ const it=PRODUTOS.filter(p=>ped[p.id]),e=$('entrega').checked,taxa=e&&LOJA.taxa_entrega!=null?+LOJA.taxa_entrega:null;
+ return {it,e,taxa,total:Math.round((it.reduce((s,p)=>s+p.preco*ped[p.id],0)+(taxa||0))*100)/100,combinar:e&&(taxa===null||fora())};
 }
-$('entrega').onchange=$('retirada').onchange=()=>{modo();frete()};$('cidade').oninput=frete;
+function cobranca(){
+ const c=conta(),pix=LOJA.pix;$('ende').hidden=!c.e;for(const i of ['rua','numero','bairro','cidade'])$(i).required=c.e;
+ $('tot').innerHTML=`Total: <b>${esc(brl(c.total))}</b><small>${c.e?(c.taxa===null?'Entrega combinada depois com a Zauza':c.combinar?`Com ${brl(c.taxa)} de entrega. Fora de Chapecó, a diferença é combinada depois`:c.taxa?`Já com ${brl(c.taxa)} de entrega`:'Entrega grátis'):'Retirada combinada com a Zauza'}</small>`;
+ $('pixb').hidden=!pix;$('h2d').textContent=pix?'2. Seus dados':'Seus dados';$('envia').textContent=pix?'Já paguei, confirmar compra':'Confirmar compra';
+ $('nt').textContent=pix?'':'A Zauza envia o Pix pelo WhatsApp. ';
+ if(!pix||!c.total)return;
+ const cod=PIX.codigo(pix,c.total,ref);if($('pixc').value===cod)return;
+ $('pixc').value=cod;$('pixq').innerHTML=PIX.qr(cod);$('pixk').textContent='Copiar código Pix';
+ $('pixn').textContent=`${brl(c.total)} para ${pix.nome}. Copie o código, pague no app do seu banco e volte aqui para confirmar.`;
+}
+function abrirCompra(){$('p1').hidden=false;$('p3').hidden=true;$('pt').textContent='Sua compra';msg('erP');$('pixd').open=matchMedia('(min-width:700px)').matches;cobranca();if(!$('ped').open)$('ped').showModal();$('ped').scrollTop=0;$('pt').focus()}
+$('abre').onclick=abrirCompra;
+$('entrega').onchange=$('retirada').onchange=$('cidade').oninput=cobranca;
 $('fone').onblur=$('lfone').onblur=mascara;
-try{const d=JSON.parse(localStorage.getItem('zauza-cliente')||'null');if(d){for(const c of CAMPOS)if(typeof d[c]==='string')$(c).value=d[c];$('lembrar').checked=true}}catch(e){}
-$('segue').onclick=()=>{passo(2);frete();msg('erP');$('nome').focus()};$('volta').onclick=()=>passo(1);
+try{localStorage.removeItem('zauza-cliente')}catch(e){}
 $('cep').oninput=async()=>{
  const d=$('cep').value.replace(/\D/g,'').slice(0,8);$('cep').value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d;if(d.length!==8)return;
  try{const j=await (await fetch('https://viacep.com.br/ws/'+d+'/json/')).json();if(j.erro||$('cep').value.replace('-','')!==d)return;
-  for(const [c,v] of [['rua',j.logradouro],['bairro',j.bairro],['cidade',j.localidade],['uf',j.uf]])if(v)$(c).value=v;frete()}catch(e){}
+  for(const [c,v] of [['rua',j.logradouro],['bairro',j.bairro],['cidade',j.localidade]])if(v)$(c).value=v;if(j.uf)uf=j.uf;cobranca()}catch(e){}
 };
-$('p2').onsubmit=async e=>{
- e.preventDefault();msg('erP');if(!foneOk($('fone').value)){msg('erP',ERROS.telefone_invalido);return $('fone').focus()}
- const v=c=>$(c).value.trim(),ent=$('entrega').checked;
- const dados={nome:v('nome'),telefone:v('fone'),entrega:ent,observacao:v('obs'),aceita_avisos:$('avisos').checked,itens:PRODUTOS.filter(p=>ped[p.id]).map(p=>({id:p.id,qtd:ped[p.id]})),
-  endereco:ent?{cep:v('cep'),rua:v('rua'),numero:v('numero'),complemento:v('compl'),bairro:v('bairro'),cidade:v('cidade'),uf:v('uf'),referencia:v('ref')}:null};
- $('envia').disabled=true;$('envia').textContent='Enviando…';let r=null;
- try{r=await rpc('fazer_pedido',{dados})}
- catch(x){
-  console.error(x);
-  $('envia').disabled=false;$('envia').textContent='Finalizar pedido';
-  return msg('erP',ERROS[x.codigo]||'Seu pedido ainda não foi registrado. Confira a internet e toque em Finalizar pedido de novo; os itens e seus dados continuam aqui.');
- }
- $('envia').disabled=false;$('envia').textContent='Finalizar pedido';
- const a=dados.endereco,tot=r.total>0?brl(+r.total)+(r.a_consultar?' + itens a consultar':'')+(r.frete_a_combinar?' + entrega':''):'a consultar';
- try{if($('lembrar').checked)localStorage.setItem('zauza-cliente',JSON.stringify(Object.fromEntries(CAMPOS.map(c=>[c,v(c)]))));else localStorage.removeItem('zauza-cliente')}catch(x){}
- const li=t=>`<li>${esc(t)}</li>`;
- $('feito').innerHTML=`<p>Pedido nº <b>${esc(r.numero)}</b> recebido. Obrigado, ${esc(dados.nome.split(/\s+/)[0])}!</p><ul>${r.itens.map(i=>li(`${i.qtd}x ${i.titulo}${i.preco?', '+brl(i.preco*i.qtd):', a consultar'}`)).join('')}${r.taxa!=null?li('Entrega, '+(+r.taxa?brl(+r.taxa):'grátis')):''}<li><b>Total: ${esc(tot)}</b></li>${li(a?`Entregar em: ${a.rua}, ${a.numero}, ${a.bairro}`:'Retirada')}</ul><p>A Zauza vai falar com você pelo número ${esc(dados.telefone)} para ${r.pix?`confirmar o pedido e combinar a ${a?'entrega':'retirada'}`:`confirmar o valor final, o pagamento e a ${a?'entrega':'retirada'}`}.</p>`;
- mostrarPix(r);
- $('zap').href='https://wa.me/'+FONE+'?text='+encodeURIComponent(`Oi, Zauza! Tenho uma dúvida sobre o pedido nº ${r.numero}.`);
- passo(3);ped={};$('obs').value='';lista();resumo();$('fim').focus();
-};
-function mostrarPix(r){
- $('pixb').hidden=!r.pix;$('fim').classList.toggle('sec',!!r.pix);if(!r.pix)return;
- const c=PIX.codigo(r.pix,+r.total,'ZAUZA'+r.numero);$('pixc').value=c;$('pixq').innerHTML=PIX.qr(c);$('pixk').textContent='Copiar código Pix';
- $('pixn').textContent=`Confira no app do banco: ${brl(+r.total)} para ${r.pix.nome}. O pagamento é conferido pela Zauza antes de preparar o pedido.`;
-}
 $('pixk').onclick=async()=>{try{await navigator.clipboard.writeText($('pixc').value)}catch(e){$('pixc').select();document.execCommand('copy')}$('pixk').textContent='Código copiado'};
+$('p1').onsubmit=async e=>{
+ e.preventDefault();msg('erP');if(!foneOk($('fone').value)){msg('erP',ERROS.telefone_invalido);return $('fone').focus()}
+ const v=c=>$(c).value.trim(),c=conta(),pix=!!LOJA.pix,txt=$('envia').textContent;
+ const a=c.e?{cep:v('cep'),rua:v('rua'),numero:v('numero'),complemento:v('compl'),bairro:v('bairro'),cidade:v('cidade'),uf}:null;
+ const dados={nome:v('nome'),telefone:v('fone'),entrega:c.e,aceita_avisos:$('avisos').checked,pix_pago:pix,pix_ref:pix?ref:'',itens:c.it.map(p=>({id:p.id,qtd:ped[p.id]})),endereco:a};
+ $('envia').disabled=true;$('envia').textContent='Confirmando…';let n=null;
+ // Quem já pagou não pode ficar sem aviso: se o banco de dados falhar, a compra segue completa pelo WhatsApp.
+ try{n=(await rpc('fazer_pedido',{dados})).numero}
+ catch(x){console.error(x);if(ERROS[x.codigo]){$('envia').disabled=false;$('envia').textContent=txt;return msg('erP',ERROS[x.codigo])}}
+ $('envia').disabled=false;$('envia').textContent=txt;
+ const linhas=[n?`*Compra nº ${n}*`:'*Compra pelo site*',...c.it.map(p=>`• ${ped[p.id]}x ${p.nome}, ${brl(p.preco*ped[p.id])}`),...(c.taxa?[`• Entrega, ${brl(c.taxa)}`]:[]),`*Total: ${brl(c.total)}*`,pix?'Paguei com Pix. Vou enviar o comprovante aqui.':'Quero pagar com Pix.','',
+  `*Nome:* ${dados.nome}`,`*WhatsApp:* ${dados.telefone}`,...(a?[`*Entregar em:* ${a.rua}, ${a.numero}${a.complemento?', '+a.complemento:''}`,`${a.bairro}, ${a.cidade}${a.cep?', CEP '+a.cep:''}`]:['*Vou retirar*'])];
+ const url='https://wa.me/'+FONE+'?text='+encodeURIComponent(linhas.join('\n'));
+ $('zap').href=url;$('pt').textContent=n?'Compra confirmada':'Falta enviar no WhatsApp';
+ $('feito').innerHTML=`<p>${n?`Obrigado, ${esc(dados.nome.split(/\s+/)[0])}! Sua compra é a nº <b>${esc(n)}</b>.`:'Não conseguimos registrar aqui, mas a mensagem já está pronta com tudo.'}</p><p>Envie a mensagem que abrimos no WhatsApp${pix?', junto com o comprovante do Pix':''}. Se ela não abriu, toque no botão.</p>`;
+ $('p1').hidden=true;$('p3').hidden=false;$('ped').scrollTop=0;
+ ped={};ref=novaRef();resumo();location.href=url;
+};
 $('fim').onclick=()=>$('ped').close();
 $('lst').onsubmit=async e=>{
  e.preventDefault();msg('erL');msg('okL');if(!foneOk($('lfone').value)){msg('erL',ERROS.telefone_invalido);return $('lfone').focus()}
@@ -339,13 +338,13 @@ $('lst').onsubmit=async e=>{
 async function carregar(){
  try{
   const oc=fetch(ZAUZA.url+'/rest/v1/categorias?select=nome&order=ordem,nome',{headers:{apikey:ZAUZA.chave}}).then(r=>r.ok?r.json():[]).catch(()=>[]);
-  rpc('loja',{}).then(l=>{LOJA=l||{}}).catch(()=>{});
+  const lj=rpc('loja',{}).catch(()=>null);
   const r=await fetch(ZAUZA.url+'/rest/v1/produtos?select=id,titulo,descricao,preco,foto,categoria&visivel=is.true&order=ordem,criado_em',{headers:{apikey:ZAUZA.chave}});
   if(!r.ok)throw new Error(r.status);
   PRODUTOS=(await r.json()).map(p=>({id:p.id,nome:p.titulo,txt:p.descricao,preco:p.preco===null?null:Number(p.preco),img:p.foto,cat:p.categoria}));
-  ordemCat=(await oc).map(c=>c.nome);
+  ordemCat=(await oc).map(c=>c.nome);LOJA=(await lj)||{};
  }catch(e){console.error('Produtos:',e);$('lista').innerHTML='<p class="av">Não conseguimos carregar os produtos agora. Atualize a página daqui a pouco. <a href="https://wa.me/'+FONE+'">Tire suas dúvidas no WhatsApp</a>.</p>';return}
- try{const s=JSON.parse(localStorage.getItem('zauza-pedido')||'{}');for(const p of PRODUTOS)if(s.ped?.[p.id]>0)ped[p.id]=Math.min(99,s.ped[p.id]|0)}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem('zauza-pedido')||'{}');for(const p of PRODUTOS)if(p.preco&&s.ped?.[p.id]>0)ped[p.id]=Math.min(99,s.ped[p.id]|0)}catch(e){}
  pronto=true;filtros();
  if(PRODUTOS.length)lista();else $('lista').innerHTML='<p class="av">Nenhum produto no momento. Deixe seu contato ali embaixo para saber da próxima produção.</p>';
  resumo();

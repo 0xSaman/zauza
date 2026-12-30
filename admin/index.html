@@ -129,17 +129,17 @@ dialog{width:min(560px,calc(100vw - 20px));max-height:94vh;padding:24px;border:0
 <div class="ro"><button type="button" id="cancelaPed">Cancelar</button><button class="f">Abrir WhatsApp</button></div></form></dialog>
 
 <dialog id="daj" aria-labelledby="dat"><form id="faj"><h2 id="dat">Ajustes</h2>
-<h3>Pix</h3><p class="d">Aparece para o cliente ao finalizar a compra. Prefira a chave aleatória, que não mostra CPF nem telefone.</p>
+<h3>Pix</h3><p class="d">Aparece com o valor quando o cliente clica em Comprar. A chave fica visível para quem compra. Prefira a chave aleatória, que não mostra CPF nem telefone.</p>
 <label for="ptipo">Tipo de chave</label><select id="ptipo"><option value="">Sem Pix no site</option><option value="aleatoria">Chave aleatória</option><option value="email">E-mail</option><option value="celular">Celular</option><option value="cpf">CPF</option><option value="cnpj">CNPJ</option></select>
 <div id="pcampos"><label for="pchave">Chave Pix</label><input id="pchave" maxlength="77" autocomplete="off" autocapitalize="off" spellcheck="false">
 <div class="pr"><div><label for="pnome">Nome de quem recebe</label><input id="pnome" maxlength="25" autocomplete="off"></div><div><label for="pcidade">Cidade</label><input id="pcidade" maxlength="15" autocomplete="off" value="Chapecó"></div></div>
 <p style="margin-top:14px"><button type="button" id="ptesta">Ver QR Code de teste (R$ 1,00)</button></p><div id="tqr" hidden></div><p class="d" id="tqt" hidden>Leia com o app de outro banco e confira se aparece o nome certo antes de salvar.</p></div>
-<h3>Entrega</h3><label for="taxa">Taxa de entrega em Chapecó <small>(0 para grátis, vazio para combinar)</small></label><input id="taxa" inputmode="decimal" autocomplete="off" placeholder="8,00">
-<p class="d" style="margin-top:8px">Sem taxa definida, pedidos com entrega não mostram o Pix no site: o valor é fechado na confirmação. Outras cidades são sempre a combinar.</p>
-<h3>Aviso de pedido novo no celular</h3><p class="d">Grátis, pelo aplicativo ntfy. O aviso traz número e valor do pedido, sem dados do cliente.</p>
+<h3>Entrega</h3><label for="taxa">Taxa de entrega <small>(0 para grátis, vazio para combinar)</small></label><input id="taxa" inputmode="decimal" autocomplete="off" placeholder="8,00">
+<p class="d" style="margin-top:8px">Com taxa, o Pix já sai somado. Sem taxa, o cliente paga só os produtos e a entrega é combinada depois. Fora de Chapecó, a diferença também é combinada.</p>
+<h3>Aviso de compra confirmada no celular</h3><p class="d">Grátis, pelo aplicativo ntfy. O aviso traz número e valor do pedido, sem dados do cliente.</p>
 <p style="margin-top:12px"><button type="button" id="gera">Ativar neste painel</button> <button type="button" id="tira" class="pe" hidden>Desativar</button></p>
 <ol id="pntfy" hidden><li>Instale o aplicativo <b>ntfy</b> (Android ou iPhone).</li><li>Toque em + e assine este tópico: <span class="top" id="topico"></span></li><li>Salve os ajustes aqui e envie um teste.</li></ol>
-<h3>Aviso de pedido novo no WhatsApp</h3><p class="d">Usa o CallMeBot, serviço gratuito de terceiros para uso pessoal, que às vezes fica sem vagas. Quando houver, siga <a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noopener">estas instruções</a> para receber a chave.</p>
+<h3>Aviso de compra confirmada no WhatsApp</h3><p class="d">Usa o CallMeBot, serviço gratuito de terceiros para uso pessoal, que às vezes fica sem vagas. Quando houver, siga <a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noopener">estas instruções</a> para receber a chave.</p>
 <div class="pr"><div><label for="afone">WhatsApp que recebe</label><input id="afone" type="tel" inputmode="tel" autocomplete="off" placeholder="(49) 99999-9999"></div><div><label for="achave">Chave (APIKEY)</label><input id="achave" autocomplete="off" maxlength="64"></div></div>
 <p class="er" id="erAj" role="alert" hidden></p>
 <div class="ro"><button type="button" id="fechaAj">Fechar</button><button class="f" id="salvaAj">Salvar ajustes</button></div>
@@ -333,6 +333,7 @@ function pedido(p){
  if(p.endereco)cli.append(...endTexto(p.endereco).map(t=>el('div',{},t)),...(p.endereco.referencia?[el('div',{className:'d'},'Referência: '+p.endereco.referencia)]:[]));
  else cli.append(el('div',{},p.entrega?'':'Vai retirar'));
  const it=el('div',{},el('ul',{},...p.itens.map(i=>el('li',{},`${i.qtd}x ${i.titulo}`)),...(p.taxa!=null?[el('li',{},'Entrega: '+(p.taxa>0?brl(p.taxa):'grátis'))]:[])),el('b',{},'Total: '+total),...(p.entrega&&p.taxa==null&&!p.confirmado_em?[el('div',{className:'d'},'Taxa de entrega a combinar')]:[]));
+ if(p.pix_informado&&!p.pago_em)it.append(el('div',{className:'d'},'O cliente diz que pagou. Confira no banco'+(p.pix_ref?` (código ${p.pix_ref})`:'')+' e marque como pago.'));
  if(p.observacao)it.append(el('div',{className:'d'},'Obs.: '+p.observacao));
  const a=el('div',{className:'a'},s);
  if(p.telefone&&['novo','preparo'].includes(p.status))a.append(el('button',{type:'button',className:p.confirmado_em?'':'f',onclick:()=>confirmarPedido(p)},p.confirmado_em?'Confirmar de novo':'Confirmar no WhatsApp'));
@@ -340,7 +341,7 @@ function pedido(p){
  if(p.telefone)a.append(link('https://wa.me/'+p.telefone+'?text='+encodeURIComponent(`Oi, ${p.nome.split(' ')[0]}! Aqui é da Zauza, sobre o seu pedido nº ${p.id}.`),'WhatsApp'));
  if(p.endereco)a.append(link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${p.endereco.rua}, ${p.endereco.numero}, ${p.endereco.bairro}, ${p.endereco.cidade} ${p.endereco.uf}`),'Ver no mapa'));
  a.append(el('button',{type:'button',className:'pe',ariaLabel:'Excluir pedido '+p.id,onclick:()=>confirmar(`Excluir pedido nº ${p.id}?`,'O pedido some do histórico de vez. Se o cliente desistiu, prefira marcar como Cancelado.',async()=>{const {data,error}=await sb.from('pedidos').delete().eq('id',p.id).select('id');if(error||!data.length)return false;aviso('Pedido excluído.');verPedidos();return true})},'Excluir'));
- return el('li',{className:'pd'},el('div',{className:'c'},el('h3',{},'Pedido nº '+p.id),el('span',{className:'tag x st-'+p.status},NOMES[p.status]),el('span',{className:'tag x pago'+(p.pago_em?' s':'')},p.pago_em?'Pago':'Falta pagar'),el('span',{className:'d'},quando(p.criado_em))),cli,it,a);
+ return el('li',{className:'pd'},el('div',{className:'c'},el('h3',{},'Pedido nº '+p.id),el('span',{className:'tag x st-'+p.status},NOMES[p.status]),el('span',{className:'tag x '+(p.pix_informado&&!p.pago_em?'st-novo':'pago'+(p.pago_em?' s':''))},p.pago_em?'Pago':p.pix_informado?'Conferir Pix':'Falta pagar'),el('span',{className:'d'},quando(p.criado_em))),cli,it,a);
 }
 // --- Confirmação pelo WhatsApp do cliente
 let AJ={},pedAtual=null;
@@ -349,14 +350,14 @@ function confirmarPedido(p){
  $('valor').value=p.total>0?Number(p.total).toFixed(2).replace('.',','):'';
  const f=[p.a_consultar&&'some os itens a consultar',p.entrega&&p.taxa==null&&!p.confirmado_em&&'some a entrega'].filter(Boolean);
  $('dval').textContent=f.length?`(${f.join(' e ')})`:'';
- $('dpix').textContent=p.pago_em?'':AJ.pix_chave?' e o código Pix nesse valor':', ainda sem Pix, porque a chave não está nos Ajustes';
+ $('dpix').textContent=p.pago_em?'':p.pix_informado?'. O Pix ainda não foi marcado como pago, confira antes':AJ.pix_chave?' e o código Pix nesse valor':', ainda sem Pix, porque a chave não está nos Ajustes';
  $('dped').showModal();
 }
 $('cancelaPed').onclick=()=>$('dped').close();
 $('fped').onsubmit=async e=>{
  e.preventDefault();const p=pedAtual,v=lerPreco($('valor').value);
  if(v===null||Number.isNaN(v))return erro('erPed','Escreva o valor total, como 43 ou 43,50.');
- const pix=!p.pago_em&&AJ.pix_chave?PIX.codigo({chave:AJ.pix_chave,nome:AJ.pix_nome,cidade:AJ.pix_cidade},v,'ZAUZA'+p.id):'',r=$('recado').value.trim();
+ const pix=!p.pago_em&&!p.pix_informado&&AJ.pix_chave?PIX.codigo({chave:AJ.pix_chave,nome:AJ.pix_nome,cidade:AJ.pix_cidade},v,'ZAUZA'+p.id):'',r=$('recado').value.trim();
  const t=[`Oi, ${p.nome.split(' ')[0]}! Aqui é da Zauza. Seu pedido nº ${p.id} está confirmado.`,'',...p.itens.map(i=>`• ${i.qtd}x ${i.titulo}`),`*Total: ${brl(v)}*`,p.endereco?`Entrega: ${endTexto(p.endereco)[0]}, ${p.endereco.bairro}`:'Retirada',...(r?['',r]:[]),
   ...(p.pago_em?['','Pagamento recebido, obrigado!']:pix?['',`Para pagar com Pix, copie o código abaixo e cole no app do seu banco. Confira o nome: ${AJ.pix_nome}.`,'',pix]:[])].join('\n');
  window.open('https://wa.me/'+p.telefone+'?text='+encodeURIComponent(t),'_blank','noopener');
