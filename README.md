@@ -1,6 +1,6 @@
 # Zauza Cozinha Vegana
 
-Site da Zauza (Chapecó, SC) com pedido pelo WhatsApp e painel para o próprio Zauza cuidar dos produtos.
+Site da Zauza (Chapecó, SC) com compra pelo site e painel para o próprio Zauza cuidar de pedidos, produtos, categorias e clientes. O WhatsApp fica só para dúvidas.
 
 - `index.html`: o site
 - `admin/`: o painel (pedidos, produtos, categorias e clientes)

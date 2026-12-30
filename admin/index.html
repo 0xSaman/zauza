@@ -292,7 +292,7 @@ async function verPedidos(){
  if($('fPed').value==='abertos')q=q.in('status',['novo','preparo']);
  const {data,error}=await q;if(error)return erro('erLista',REDE);erro('erLista');
  const n=data.filter(p=>p.status==='novo').length;
- $('abas').children[0].textContent=n?`Pedidos (${n})`:'Pedidos';
+ $('abas').children[0].textContent=n?`Pedidos (${n})`:'Pedidos';document.title=(n?`(${n}) `:'')+'Zauza: painel';
  $('contaP').textContent=n?`${n} ${n===1?'novo':'novos'}`:'Nenhum pedido novo';
  $('pedidos').replaceChildren(...(data.length?data.map(pedido):[el('li',{},'Nenhum pedido por aqui.')]));
 }
@@ -312,7 +312,7 @@ function pedido(p){
  return el('li',{className:'pd'},el('div',{className:'c'},el('h3',{},'Pedido nº '+p.id),el('span',{className:'tag x st-'+p.status},NOMES[p.status]),el('span',{className:'d'},quando(p.criado_em))),cli,it,a);
 }
 $('fPed').onchange=$('atualiza').onclick=()=>verPedidos();
-setInterval(()=>{if(!document.hidden&&!$('painel').hidden&&abaAtual==='pedidos'&&!document.querySelector('dialog[open]')&&document.activeElement?.tagName!=='SELECT')verPedidos()},60000);
+setInterval(()=>{if(!$('painel').hidden&&!document.querySelector('dialog[open]')&&document.activeElement?.tagName!=='SELECT')verPedidos()},60000);
 
 // --- Clientes
 let clientes=[];
