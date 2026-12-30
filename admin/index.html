@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Zauza: administrar produtos</title>
-<meta property="og:title" content="Zauza: administrar produtos">
-<meta property="og:description" content="Painel para cuidar dos produtos do site da Zauza Cozinha Vegana.">
+<title>Zauza: painel</title>
+<meta property="og:title" content="Zauza: painel">
+<meta property="og:description" content="Painel de produtos, pedidos e clientes da Zauza Cozinha Vegana.">
 <meta property="og:url" content="https://zauzaveg.vercel.app/admin/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -45,6 +45,13 @@ textarea{min-height:96px;resize:vertical}
 #lista b{display:block;font-size:19px;line-height:1.25}#lista .p{font-weight:700}
 #lista .oc{opacity:.5}.tag{display:inline-block;margin-left:8px;padding:0 8px;border-radius:4px;background:var(--tinta);color:#fff;font-size:14px}
 .ac{display:flex;gap:8px}
+.abas{display:flex;gap:4px;margin-bottom:28px;border-bottom:2px solid var(--tinta)}.abas button{border:0;border-radius:6px 6px 0 0;padding:8px 16px}.abas [aria-pressed=true]{background:var(--tinta);color:#fff}
+.li{list-style:none;margin:0;padding:0}.li>li{border-top:2px solid var(--tinta);padding:18px 0}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 32px}.pd h3,.cl h3{margin:0;font-size:20px;line-height:1.3}.pd .c{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.pd ul{margin:0;padding:0;list-style:none}.pd .a{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pd select{width:auto;font-weight:700;min-height:46px}
+.st-novo{background:var(--fogo);color:#140800}.st-preparo{background:var(--limao);color:var(--tinta)}.tag.x{margin:0}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center}
+.fi{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}.fi input{flex:1 1 220px;width:auto}.fi select{width:auto}
+@media(max-width:620px){.pd,.cl{grid-template-columns:minmax(0,1fr)}.abas button{flex:1;padding:8px 4px}.cl .ac{grid-column:auto}}
 @media(max-width:620px){#lista li{grid-template-columns:72px minmax(0,1fr)}#lista .i{width:72px;height:72px}.ac{grid-column:1/-1}.ac button{flex:1}.tp .f{width:100%}}
 dialog{width:min(560px,calc(100vw - 20px));max-height:94vh;padding:24px;border:0;border-radius:8px;color:inherit;overflow:auto}dialog::backdrop{background:#0f1408cc}
 .ft{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center}
@@ -78,9 +85,16 @@ dialog{width:min(560px,calc(100vw - 20px));max-height:94vh;padding:24px;border:0
 <div class="cx" id="negado" hidden><h1>Sem permissão</h1><p style="margin-top:14px">Este e-mail ainda não foi liberado para administrar os produtos. Fale com quem cuida do site.</p></div>
 
 <section id="painel" hidden>
-<div class="tp"><div><h1>Produtos</h1><p class="d" id="conta"></p></div><button class="f" id="novo" type="button">Adicionar produto</button></div>
+<div class="abas" id="abas" role="group" aria-label="Seções do painel"><button type="button" data-aba="pedidos">Pedidos</button><button type="button" data-aba="produtos">Produtos</button><button type="button" data-aba="clientes">Clientes</button></div>
 <p class="er" id="erLista" role="alert" hidden></p>
-<ul id="lista"></ul>
+<div id="aba-pedidos"><div class="tp"><div><h1>Pedidos</h1><p class="d" id="contaP"></p></div><button type="button" id="atualiza">Atualizar</button></div>
+<div class="fi"><select id="fPed" aria-label="Mostrar pedidos"><option value="abertos">Em aberto</option><option value="todos">Todos</option></select></div><ul class="li" id="pedidos"></ul></div>
+<div id="aba-clientes" hidden><div class="tp"><div><h1>Clientes</h1><p class="d" id="contaC"></p></div><div class="ac"><button type="button" id="copia">Copiar números</button><button type="button" id="csv">Baixar contatos</button></div></div>
+<p class="d" style="margin-bottom:16px">Os dois botões acima incluem só quem aceitou receber avisos.</p>
+<div class="fi"><input id="busca" type="search" placeholder="Buscar nome, número ou bairro" aria-label="Buscar cliente"><select id="fCli" aria-label="Mostrar clientes"><option value="todos">Todos</option><option value="avisos">Aceitam avisos</option></select></div><ul class="li" id="clientes"></ul></div>
+<div id="aba-produtos" hidden>
+<div class="tp"><div><h1>Produtos</h1><p class="d" id="conta"></p></div><button class="f" id="novo" type="button">Adicionar produto</button></div>
+<ul id="lista"></ul></div>
 </section>
 </main>
 
@@ -96,7 +110,7 @@ dialog{width:min(560px,calc(100vw - 20px));max-height:94vh;padding:24px;border:0
 <div class="ro"><button type="button" id="cancela">Cancelar</button><button class="f" id="salva">Salvar</button></div>
 </form></dialog>
 
-<dialog id="conf" aria-labelledby="ct"><h2 id="ct">Excluir produto?</h2><p style="margin-top:12px" id="cp"></p><p class="er" id="erConf" role="alert" hidden></p>
+<dialog id="conf" aria-labelledby="ct"><h2 id="ct"></h2><p style="margin-top:12px" id="cp"></p><p class="er" id="erConf" role="alert" hidden></p>
 <div class="ro"><button type="button" id="nao">Cancelar</button><button type="button" class="pe" id="sim">Excluir</button></div></dialog>
 <div id="ok" role="status" hidden></div>
 
@@ -123,7 +137,7 @@ async function abrir(){
  const {data,error}=await sb.rpc('sou_admin');
  if(error){tela('login');return erro('erLogin',REDE)}
  if(!data)return tela('negado');
- tela('painel');await listar();
+ tela('painel');await Promise.all([aba('pedidos'),listar(),verClientes()]);
 }
 async function listar(){
  const {data,error}=await sb.from('produtos').select('*').order('ordem').order('criado_em');
@@ -201,11 +215,81 @@ $('form').onsubmit=async e=>{
  }catch(x){console.error(x);if(nova)tirarFoto(nova);erro('erForm','Não foi possível salvar. Confira a internet e tente de novo; se continuar, saia e entre outra vez.')}
  $('salva').disabled=false;$('salva').textContent='Salvar';
 };
-function pedirExclusao(p){apagar=p;erro('erConf');$('cp').textContent=`“${p.titulo}” sai do site de vez. Se for só uma pausa, use Ocultar.`;$('conf').showModal()}
-$('sim').onclick=async()=>{
- $('sim').disabled=true;const {data,error}=await sb.from('produtos').delete().eq('id',apagar.id).select();$('sim').disabled=false;
- if(error||!data.length)return erro('erConf',REDE);
- tirarFoto(apagar.foto);$('conf').close();aviso('Produto excluído.');listar();
+function confirmar(titulo,texto,acao){apagar=acao;erro('erConf');$('ct').textContent=titulo;$('cp').textContent=texto;$('conf').showModal()}
+$('sim').onclick=async()=>{$('sim').disabled=true;const ok=await apagar();$('sim').disabled=false;if(!ok)return erro('erConf',REDE);$('conf').close()};
+const pedirExclusao=p=>confirmar('Excluir produto?',`“${p.titulo}” sai do site de vez. Se for só uma pausa, use Ocultar.`,async()=>{
+ const {data,error}=await sb.from('produtos').delete().eq('id',p.id).select();if(error||!data.length)return false;
+ tirarFoto(p.foto);aviso('Produto excluído.');listar();return true});
+
+// --- Abas
+let abaAtual='';
+async function aba(a){abaAtual=a;for(const b of $('abas').children){const on=b.dataset.aba===a;b.setAttribute('aria-pressed',on);$('aba-'+b.dataset.aba).hidden=!on}
+ if(a==='pedidos')await verPedidos();if(a==='clientes')await verClientes()}
+$('abas').onclick=e=>{const b=e.target.closest('button');if(b)aba(b.dataset.aba)};
+const fone=t=>{const d=t.replace(/^55/,'');return d?`(${d.slice(0,2)}) ${d.slice(2,-4)}-${d.slice(-4)}`:''};
+const quando=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
+const endTexto=e=>[`${e.rua}, ${e.numero}${e.complemento?', '+e.complemento:''}`,`${e.bairro}, ${e.cidade}/${e.uf}${e.cep?', CEP '+e.cep:''}`];
+const link=(href,t)=>el('a',{className:'b',href,target:'_blank',rel:'noopener'},t);
+
+// --- Pedidos
+const NOMES={novo:'Novo',preparo:'Em preparo',concluido:'Concluído',cancelado:'Cancelado'};
+async function verPedidos(){
+ let q=sb.from('pedidos').select('*').order('id',{ascending:false}).limit(200);
+ if($('fPed').value==='abertos')q=q.in('status',['novo','preparo']);
+ const {data,error}=await q;if(error)return erro('erLista',REDE);erro('erLista');
+ const n=data.filter(p=>p.status==='novo').length;
+ $('abas').children[0].textContent=n?`Pedidos (${n})`:'Pedidos';
+ $('contaP').textContent=n?`${n} ${n===1?'novo':'novos'}`:'Nenhum pedido novo';
+ $('pedidos').replaceChildren(...(data.length?data.map(pedido):[el('li',{},'Nenhum pedido por aqui.')]));
+}
+function pedido(p){
+ const total=(p.total>0?brl(p.total):'')+(p.a_consultar?(p.total>0?' + ':'')+'itens a consultar':'');
+ const s=el('select',{ariaLabel:'Situação do pedido '+p.id},...Object.entries(NOMES).map(([v,t])=>new Option(t,v,false,v===p.status)));
+ s.onchange=async()=>{s.disabled=true;const {data,error}=await sb.from('pedidos').update({status:s.value}).eq('id',p.id).select('id');if(error||!data.length){erro('erLista',REDE);s.value=p.status;s.disabled=false}else{aviso(`Pedido ${p.id}: ${NOMES[s.value].toLowerCase()}.`);verPedidos()}};
+ const cli=el('div',{},el('b',{},p.nome),el('div',{},fone(p.telefone)));
+ if(p.endereco)cli.append(...endTexto(p.endereco).map(t=>el('div',{},t)),...(p.endereco.referencia?[el('div',{className:'d'},'Referência: '+p.endereco.referencia)]:[]));
+ else cli.append(el('div',{},p.entrega?'':'Vai retirar'));
+ const it=el('div',{},el('ul',{},...p.itens.map(i=>el('li',{},`${i.qtd}x ${i.titulo}`))),el('b',{},'Total: '+total));
+ if(p.observacao)it.append(el('div',{className:'d'},'Obs.: '+p.observacao));
+ const a=el('div',{className:'a'},s);
+ if(p.telefone)a.append(link('https://wa.me/'+p.telefone+'?text='+encodeURIComponent(`Oi, ${p.nome.split(' ')[0]}! Aqui é da Zauza, sobre o seu pedido nº ${p.id}.`),'WhatsApp'));
+ if(p.endereco)a.append(link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(`${p.endereco.rua}, ${p.endereco.numero}, ${p.endereco.bairro}, ${p.endereco.cidade} ${p.endereco.uf}`),'Ver no mapa'));
+ a.append(el('button',{type:'button',className:'pe',ariaLabel:'Excluir pedido '+p.id,onclick:()=>confirmar(`Excluir pedido nº ${p.id}?`,'O pedido some do histórico de vez. Se o cliente desistiu, prefira marcar como Cancelado.',async()=>{const {data,error}=await sb.from('pedidos').delete().eq('id',p.id).select('id');if(error||!data.length)return false;aviso('Pedido excluído.');verPedidos();return true})},'Excluir'));
+ return el('li',{className:'pd'},el('div',{className:'c'},el('h3',{},'Pedido nº '+p.id),el('span',{className:'tag x st-'+p.status},NOMES[p.status]),el('span',{className:'d'},quando(p.criado_em))),cli,it,a);
+}
+$('fPed').onchange=$('atualiza').onclick=()=>verPedidos();
+setInterval(()=>{if(!document.hidden&&!$('painel').hidden&&abaAtual==='pedidos'&&!document.querySelector('dialog[open]')&&document.activeElement?.tagName!=='SELECT')verPedidos()},60000);
+
+// --- Clientes
+let clientes=[];
+async function verClientes(){
+ const todos=[];for(let i=0;;i+=1000){const {data,error}=await sb.from('clientes').select('*').order('nome').order('id').range(i,i+999);if(error)return erro('erLista',REDE);todos.push(...data);if(data.length<1000)break}
+ clientes=todos;mostrarClientes();
+}
+const semAcento=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function mostrarClientes(){
+ const n=clientes.filter(c=>c.aceita_avisos).length,q=semAcento($('busca').value.trim()),nq=q.replace(/\D/g,'');
+ $('contaC').textContent=`${clientes.length} ${clientes.length===1?'cadastrado':'cadastrados'}, ${n} ${n===1?'aceita':'aceitam'} avisos`;$('copia').disabled=$('csv').disabled=!n;
+ const v=clientes.filter(c=>($('fCli').value==='todos'||c.aceita_avisos)&&(!q||semAcento(c.nome+' '+(c.endereco?.bairro||'')).includes(q)||(nq&&c.telefone.includes(nq))));
+ $('clientes').replaceChildren(...(v.length?v.slice(0,300).map(cliente):[el('li',{},'Nenhum cliente encontrado.')]));
+}
+function cliente(c){
+ const d=el('div',{},el('h3',{},c.nome),el('div',{},fone(c.telefone)));
+ if(c.endereco)d.append(...endTexto(c.endereco).map(t=>el('div',{className:'d'},t)));
+ d.append(el('div',{className:'d'},(c.ultimo_pedido_em?'Último pedido em '+quando(c.ultimo_pedido_em):'Ainda não pediu')+'. '+(c.aceita_avisos?'Aceita avisos.':'Não recebe avisos.')));
+ const a=el('div',{className:'ac'},link('https://wa.me/'+c.telefone,'WhatsApp'));
+ if(c.aceita_avisos)a.append(el('button',{type:'button',ariaLabel:'Tirar '+c.nome+' dos avisos',onclick:()=>confirmar('Tirar dos avisos?',`${c.nome} sai da lista. Só a própria pessoa pode entrar de novo, pelo site.`,async()=>{const {data,error}=await sb.from('clientes').update({aceita_avisos:false,aceite_em:null}).eq('id',c.id).select('id');if(error||!data.length)return false;aviso('Fora da lista de avisos.');verClientes();return true})},'Tirar dos avisos'));
+ a.append(el('button',{type:'button',className:'pe',ariaLabel:'Excluir '+c.nome,onclick:()=>confirmar('Excluir cliente?',`Os dados de ${c.nome} são apagados, também nos pedidos antigos. Itens e valores dos pedidos continuam.`,async()=>{const {data,error}=await sb.from('clientes').delete().eq('id',c.id).select('id');if(error||!data.length)return false;aviso('Cliente excluído.');verClientes();return true})},'Excluir'));
+ return el('li',{className:'cl'},d,a);
+}
+$('busca').oninput=$('fCli').onchange=mostrarClientes;
+const comAviso=()=>clientes.filter(c=>c.aceita_avisos);
+$('copia').onclick=async()=>{const l=comAviso();try{await navigator.clipboard.writeText(l.map(c=>'+'+c.telefone).join('\n'));aviso(`${l.length} ${l.length===1?'número copiado':'números copiados'}.`)}catch(e){erro('erLista','O navegador não deixou copiar. Use “Baixar contatos”.')}};
+$('csv').onclick=()=>{
+ // Apóstrofo na frente de = + - @ evita que a planilha execute o nome como fórmula.
+ const q=t=>'"'+String(t).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';
+ const t='\ufeffName,Phone 1 - Label,Phone 1 - Value\r\n'+comAviso().map(c=>`${q(c.nome+' (Zauza)')},Mobile,"+${c.telefone}"`).join('\r\n');
+ const u=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));el('a',{href:u,download:'clientes-zauza.csv'}).click();setTimeout(()=>URL.revokeObjectURL(u),5000);
 };
 $('nao').onclick=()=>$('conf').close();$('cancela').onclick=()=>$('dlg').close();$('novo').onclick=()=>editar(null);
 $('login').onsubmit=async e=>{
@@ -226,7 +310,7 @@ $('nova').onsubmit=async e=>{
  if(error)return erro('erNova',error.code==='weak_password'?'Senha fraca. Use uma mais longa.':error.code==='same_password'?'Use uma senha diferente da anterior.':'Não deu para salvar. Peça um novo link e tente de novo.');
  $('senha2').value='';aviso('Senha salva.');abrir();
 };
-$('sair').onclick=async()=>{await sb.auth.signOut({scope:'local'});itens=[];$('lista').replaceChildren();tela('login')};
+$('sair').onclick=async()=>{await sb.auth.signOut({scope:'local'});itens=[];clientes=[];for(const l of ['lista','pedidos','clientes'])$(l).replaceChildren();tela('login')};
 (async()=>{
  const {data:{session}}=await sb.auth.getSession();
  if(recupera&&session)return tela('nova');

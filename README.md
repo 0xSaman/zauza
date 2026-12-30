@@ -3,9 +3,11 @@
 Site da Zauza (Chapecó, SC) com pedido pelo WhatsApp e painel para o próprio Zauza cuidar dos produtos.
 
 - `index.html`: o site
-- `admin/`: o painel (título, foto, descrição, preço, categoria, ocultar, excluir)
+- `admin/`: o painel (pedidos, produtos e clientes)
+- `privacidade/`: política de privacidade
 - `config.js`: endereço e chave pública do Supabase
-- `supabase/schema.sql`: tabelas, regras de acesso e produtos iniciais
+- `supabase/schema.sql`: produtos, regras de acesso e fotos
+- `supabase/clientes.sql`: clientes, pedidos e lista de avisos (rodar depois do schema.sql)
 
 É tudo estático e fica hospedado na Vercel: cada envio para a branch `main` publica sozinho. Não precisa de build.
 
